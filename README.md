@@ -2,7 +2,7 @@
 
 **A self-hosted ComfyUI studio for MiniMax H3 video with native audio, Pika Flex Turbo acceleration, and Qwen Image 2.1 creation and editing.** Run it in your browser on a Windows or Linux NVIDIA machine or GPU server.
 
-[Install](#get-started) · [Pika Flex Turbo](#pika-flex-turbo) · [Latest changes](#latest-changes) · [Project website](https://underworldhistory1-ctrl.github.io/minimax-h3-interface/) · [Discussions](https://github.com/underworldhistory1-ctrl/minimax-h3-interface/discussions)
+[Install](#get-started) · [Pika Flex Turbo](#pika-flex-turbo) · [H3 Studio MCP](#h3-studio-mcp-preview) · [Latest changes](#latest-changes) · [Project website](https://underworldhistory1-ctrl.github.io/minimax-h3-interface/) · [★ Star on GitHub](https://github.com/underworldhistory1-ctrl/minimax-h3-interface)
 
 [![H3 Studio video workspace showing References mode, input cards and the video preview](site/workspace/video-studio.webp)](site/workspace/video-studio.webp)
 
@@ -72,6 +72,22 @@ Open `/extensions/h3_studio/index.html` on your ComfyUI server. Choose **Text**,
 Open **Model & workflow → Pika Flex Turbo** in Create Video. The selector shows installed adapters that match the input mode. Choose **8-step HD**, **4-step Fast**, **4-step Lite**, or **2-step Draft** in References. Studio applies the matching sampling settings automatically.
 
 Pika Flex Turbo runs locally as a LoRA on a compatible H3 checkpoint. New video scenes start with the 8-step HD preset when its matching adapter and sampler are available. Sol-Attn and Refine each turn on when supported. [Pika setup and supported combinations](docs/PIKA_FLEX.md) · [Pika Labs model card](https://huggingface.co/Pika-Labs/Pika-H3-Flex-Turbo-LoRA).
+
+## H3 Studio MCP preview
+
+H3 Studio MCP uses the Model Context Protocol to connect an MCP-capable assistant to a running Studio backend. From a configured client, you can check runtime readiness, open projects and references, prepare a take, and review its settings and ComfyUI graph before generation. Submission is a separate action that queues GPU work.
+
+| Task | MCP tools |
+| --- | --- |
+| Inspect Studio and find a project | `h3_get_status`, `h3_list_projects`, `h3_get_project` |
+| Prepare or submit a take | `h3_prepare_take`, `h3_submit_take` |
+| Track a job and check the result | `h3_get_job`, `h3_wait_job`, `h3_check_quality` |
+
+Try this in a client with the bridge configured:
+
+> Check whether H3 Studio is ready. Open my project and prepare a take using its saved references. Show me the canvas, duration, and render settings. Wait for my approval before submitting.
+
+The MCP bridge is a separately configured preview. The public Studio download and launcher contain the Studio interface and backend.
 
 ## Latest changes
 
