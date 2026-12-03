@@ -70,7 +70,7 @@ test('explicit project refresh retains Projects and Elements pages instead of fo
   const context={state,URL,URLSearchParams,location:new URL('https://studio.test/index.html?project=p#'+view),baseKey:'server',projectCtrl:null,
    sessionStorage:{getItem:()=>null,setItem(){},removeItem(){}},localStorage:{getItem:()=>null,setItem(){}},
    H3ProjectController:{ProjectController:class{_storageKey(key){return key;}async loadProject(){return {project_id:'p'};}}},
-   hydrateWorkspaceDraft:async()=>true,refreshLabControls(){},setWorkspaceView:view=>seen.push(view),info(){}};
+   hydrateWorkspaceDraft:async()=>true,stopRecommendedVideoDefaults(){},refreshLabControls(){},setWorkspaceView:view=>seen.push(view),info(){}};
   vm.createContext(context);vm.runInContext(source.slice(source.indexOf('async function initProjectController()'),source.indexOf('function updateProjectUI(proj)')),context);
   await context.initProjectController();assert.deepEqual(seen,[view]);
  }
@@ -158,7 +158,7 @@ test('fresh workspace refresh honors explicit page hash over an older local tab 
  const c={state,URL,URLSearchParams,location:new URL('https://studio.test/index.html#projects'),baseKey:'server',projectCtrl:null,
  sessionStorage:{getItem:()=>null,setItem(){},removeItem(){}},localStorage:{getItem:()=>null,setItem(){}},
  H3ProjectController:{ProjectController:class{_storageKey(key){return key;}}},
- hydrateWorkspaceDraft:async()=>{state.tabRestoredView='studio';},refreshProjectList:async()=>{},refreshLabControls(){},setWorkspaceView:view=>seen.push(view),info(){}};
+ hydrateWorkspaceDraft:async()=>{state.tabRestoredView='studio';},stopRecommendedVideoDefaults(){},refreshProjectList:async()=>{},refreshLabControls(){},setWorkspaceView:view=>seen.push(view),info(){}};
  vm.createContext(c);vm.runInContext(source.slice(source.indexOf('async function initProjectController()'),source.indexOf('function updateProjectUI(proj)')),c);
  await c.initProjectController();assert.deepEqual(seen,['projects']);
 });

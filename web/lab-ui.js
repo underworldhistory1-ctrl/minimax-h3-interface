@@ -253,7 +253,7 @@ function tabProjectDraftKey(projectId){const scope=projectCtrl?.draftScope;retur
 function captureProjectDraft(local=false){
   const clone=v=>v&&typeof v==='object'?(typeof structuredClone==='function'?structuredClone(v):JSON.parse(JSON.stringify(v))):v;
   const descriptor=item=>item?Object.fromEntries(Object.entries(item).filter(([key])=>!(local&&!item.assetId?["url","previewUrl","meta","uploadProgress","uploadReady","originalPreviewUrl"]:["file","url","previewUrl","meta","uploadProgress","uploadReady","originalPreviewUrl"]).includes(key))):null;
-  return {version:1,scene_name:$('sceneName')?.value||'',...(local?{tab_view:typeof workspaceView==='string'?workspaceView:'studio',tab_details:[...document.querySelectorAll('details[id]')].filter(el=>el.open).map(el=>el.id)}:{}),mode:state.mode,prompts:{...state.prompts,[state.mode]:$("prompt").value},canvas:{width:state.width,height:state.height},
+  return {version:1,scene_name:$('sceneName')?.value||'',...(local?{tab_view:typeof workspaceView==='string'?workspaceView:'studio',tab_details:[...document.querySelectorAll('details[id]')].filter(el=>el.open).map(el=>el.id),...(state.recommendedVideoDefaultsPending?{recommended_defaults_pending:true}:{})}:{}),mode:state.mode,prompts:{...state.prompts,[state.mode]:$("prompt").value},canvas:{width:state.width,height:state.height},
     promptMode:$("promptMode").value,frameFit:$("frameFit").value,fitImages:$("fitImages").checked,fitFrames:$("fitFrames").checked,first:descriptor(state.first),last:descriptor(state.last),
     configuration:{modelProfile:state.modelProfile||"original",checkpoint:state.reuseCheckpoint||state.checkpoint,hybridPreset:state.hybridPreset||"none",sampling:clone(state.sampling||{}),nodeOptions:clone(state.nodeOptions||{}),audioRefinement:clone(state.audioRefinement||{}),sparseAttention:clone(state.sparseAttention||{}),dials:clone(state.dials||[]),refinement:clone(state.refinement||{}),refineScale:state.refineScale??1.25,preserveReferenceAudio:!!state.preserveReferenceAudio,preserveAudioSource:state.preserveAudioSource||null,styleDirection:state.styleDirection},
     refs:state.refs.map(descriptor),dismissedCatalogAssets:[...(state.dismissedCatalogAssets||[])],guides:state.guides.map(descriptor),continuation:clone(state.continuation),
@@ -280,7 +280,7 @@ async function hydrateWorkspaceDraft(project,{freshTab=false,reuse=false}={}){
   }
   await hydrateProjectDraft(rebaseWorkspaceAssets(draft,project),{
     preserveFailedLocal:!!state.tabDraftRestoreError,
-    recommendedDefaults:draft===blank&&!reuse&&!state.tabDraftRestoreError
+    recommendedDefaults:!reuse&&!state.tabDraftRestoreError&&(draft===blank||local?.recommended_defaults_pending===true)
   });
   return true;
 }

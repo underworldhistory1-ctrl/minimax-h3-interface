@@ -2672,7 +2672,9 @@ state.projectLoading=true;refreshLabControls();
 addEventListener('DOMContentLoaded',()=>initProjectController(),{once:true});
 
 for(const type of ["change","input","click"])document.addEventListener(type,event=>{
-  if(event.isTrusted&&event.target.closest('#modelConfiguration,#fold-generation-section,#fold-loras-section,[data-fold-key="fold-refinement-section"],#controlPanel,#sourcePanel')&&
-     event.target.closest('input,select,button'))stopRecommendedVideoDefaults();
+  const target=event.target;
+  const renderEdit=type==="click"?target.closest('#resetSampling,#stepPresets button,#applyStyle,#applySwap'):
+    target.matches('input,select')&&target.closest('#modelConfiguration,#renderMethod,#steps,#loraList,#enableRefine,#controlPanel,#sourcePanel');
+  if(event.isTrusted&&renderEdit)stopRecommendedVideoDefaults();
   if(type!=="click"&&!state.busy&&event.target.matches("input,select")&&event.target.id!=="prompt"&&!event.target.closest('.measured-timings'))renderEstimates();
 });

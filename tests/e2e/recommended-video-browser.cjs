@@ -14,11 +14,16 @@ const expected = (adapter, refine, sparse) => ({
   method: 'native', profile: 'original', sampler: adapter ? 'euler' : 'res_multistep',
 });
 
-async function openStudio(browser, {adapters=[fl,ref], refine=true, sparse=true, updateState='current', updateStatus='idle'}={}) {
+async function openStudio(browser, {adapters=[fl,ref], refine=true, sparse=true, updateState='current', updateStatus='idle', firstInventoryFails=false}={}) {
   const page = await browser.newPage();
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));
-  await page.route('**/h3_studio/loras', route => route.fulfill({json:{items:adapters}}));
+  let inventoryRequests=0;
+  await page.route('**/h3_studio/loras', route => {
+    inventoryRequests++;
+    if(firstInventoryFails&&inventoryRequests===1)return route.fulfill({status:503});
+    return route.fulfill({json:{items:adapters}});
+  });
   await page.route('**/h3_studio/readiness', async route => {
     const response = await route.fetch();
     const json = await response.json();
@@ -40,7 +45,8 @@ async function openStudio(browser, {adapters=[fl,ref], refine=true, sparse=true,
     ? route.fulfill({status:503,json:{error:'GitHub unavailable'}})
     : route.fulfill({json:{state:updateState, current:revision, target:'b'.repeat(40)}}));
   await page.goto(studio);
-  await waitForReady(page);
+  if(firstInventoryFails)await page.waitForFunction(() => !state.projectLoading && state.recommendedVideoDefaultsPending && $('loraList').textContent.includes('unavailable'));
+  else await waitForReady(page);
   return {page,errors};
 }
 
@@ -122,7 +128,14 @@ async function run() {
     assert.deepEqual(await currentSelection(missing.page), expected('',false,false));
     await missing.page.locator('[data-mode=refs]').click();
     assert.deepEqual(await currentSelection(missing.page), expected(ref,true,true));
-    for (const opened of [full,reduced,missing]) assert.deepEqual(opened.errors,[]);
+    const delayed = await openStudio(browser,{firstInventoryFails:true,updateStatus:'completed',updateState:'available'});
+    await delayed.page.locator('.h3-release-notice').waitFor({state:'visible'});
+    await delayed.page.locator('[data-update-badge]').waitFor({state:'visible'});
+    await delayed.page.evaluate(() => H3VideoTabState.prepareReload());
+    await delayed.page.reload();
+    await waitForReady(delayed.page);
+    assert.deepEqual(await currentSelection(delayed.page), expected(fl,true,true));
+    for (const opened of [full,reduced,missing,delayed]) assert.deepEqual(opened.errors,[]);
     assert.deepEqual(await (await fetch(base+'/__captured')).json(),[]);
     console.log('PASS: recommended graph, capability fallback, mode change, saved settings, new scene, and update notices. No GPU work.');
   } catch(error) {
