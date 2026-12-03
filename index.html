@@ -40,8 +40,9 @@
     <nav aria-label="Main">
       <a href="#examples">Examples</a>
       <a href="#pika">Pika setup</a>
+      <a href="#mcp">MCP</a>
       <a href="#install">Install</a>
-      <a href="https://github.com/underworldhistory1-ctrl/minimax-h3-interface">GitHub</a>
+      <a href="https://github.com/underworldhistory1-ctrl/minimax-h3-interface"><span aria-hidden="true">★</span> Star on GitHub</a>
     </nav>
   </header>
   <main class="wrap">
@@ -108,6 +109,18 @@
       <p class="lede">Direct from text, first and last frames, or named images, video and audio. Studio assembles the matching ComfyUI graph and saves settings with your projects and takes.</p>
       <a class="workspace" href="workspace/video-studio.webp"><img src="workspace/video-studio.webp" width="1600" height="1030" loading="lazy" alt="Create Video in References mode with character and storyboard cards and the queue panel"></a>
       <div class="workspace-links"><a href="workspace/pika-flex.webp">Pika Flex Turbo controls</a><a href="workspace/qwen-image.webp">Qwen Image 2.1 workspace</a></div>
+    </section>
+    <section id="mcp" class="split" aria-labelledby="mcp-title">
+      <div>
+        <h2 id="mcp-title">H3 Studio MCP preview</h2>
+        <p class="lede">Connect an MCP-capable assistant to Studio through a separately configured bridge. Inspect projects and prepare takes from chat. Review the settings and graph before submitting a GPU job.</p>
+        <p><a href="https://github.com/underworldhistory1-ctrl/minimax-h3-interface#h3-studio-mcp-preview">Explore the MCP workflow</a></p>
+      </div>
+      <dl class="recipe">
+        <div><dt>Check Studio and find projects</dt><dd><code>h3_get_status</code></dd></div>
+        <div><dt>Prepare a take for review</dt><dd><code>h3_prepare_take</code></dd></div>
+        <div><dt>Submit an approved take</dt><dd><code>h3_submit_take</code></dd></div>
+      </dl>
     </section>
     <section id="install" class="split" aria-labelledby="install-title">
       <div>
