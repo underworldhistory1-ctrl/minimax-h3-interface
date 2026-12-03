@@ -18,6 +18,7 @@ async function openStudio(browser, {adapters=[fl,ref], refine=true, sparse=true,
   const page = await browser.newPage();
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));
+  await page.addInitScript(() => localStorage.setItem('h3studio.notice.recommended-video.2.18.0', 'seen'));
   let inventoryRequests=0;
   await page.route('**/h3_studio/loras', route => {
     inventoryRequests++;
@@ -88,17 +89,22 @@ async function run() {
     const full = await openStudio(browser);
     assert.deepEqual(await currentSelection(full.page), expected(fl,true,true));
 
+    await full.page.locator('#estimates').getByRole('button',{name:/Near 720p/}).click();
     const graph = await full.page.evaluate(() => H3GraphBuilder.buildGraph({
       ...currentRenderSpec(), compiled_prompt: 'A painted cup on a wooden table.'
     }, {}, state.labCapabilities));
     assert.equal(graph['8'].inputs.steps,8);
+    assert.deepEqual([graph['6'].inputs.width,graph['6'].inputs.height],[1280,704]);
     assert.ok(Object.values(graph).some(node => node.class_type==='BlockSparseAttention'));
     assert.ok(Object.values(graph).some(node => node.class_type==='MinimaxH3LatentUpscaler3D'));
 
     const notice = full.page.locator('.h3-release-notice');
     await notice.waitFor({state:'visible'});
+    assert.match(await notice.textContent(),/2\.18\.1 recommends Near 720p/);
     await notice.getByRole('button',{name:'See setup'}).click();
-    assert.match(await full.page.locator('#h3UpdatesDialog').innerText(),/quality-first setup/);
+    const updateCopy = await full.page.locator('#h3UpdatesDialog').innerText();
+    assert.match(updateCopy,/Near 720p \(1280 × 704\)/);
+    assert.match(updateCopy,/Original quality with Pika Flex Turbo 8-step HD and Enable Refine/);
     await full.page.locator('#h3UpdatesDialog').getByRole('button',{name:'Close'}).click();
     await notice.getByRole('button',{name:'Dismiss'}).click();
 

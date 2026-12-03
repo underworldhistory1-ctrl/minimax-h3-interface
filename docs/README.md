@@ -1,6 +1,6 @@
 # H3 Interface documentation
 
-Current release **2.18.0**. The main [README](../README.md) introduces Studio. The
+Current release **2.18.1**. The main [README](../README.md) introduces Studio. The
 [changelog](../CHANGELOG.md) lists recent changes. The launcher follows `main` by default.
 
 | Task | Guide |

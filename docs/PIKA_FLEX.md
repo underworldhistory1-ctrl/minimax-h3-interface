@@ -20,9 +20,15 @@ A compatible setup can use latent refinement or **Extend**. Extend fits the canv
 
 In the maintainers’ tested shots, Refine cleared visible shimmer and sharpened soft details with this setup. The extra sampling pass can change motion and appearance. [Watch the production examples](https://underworldhistory1-ctrl.github.io/minimax-h3-interface/#examples).
 
-## Quality-first Native + Refine
+## Near 720p with Pika and Refine
 
-The maintainers recommend this setup when image quality takes priority and a longer render is acceptable. Select **Original H3** and **Original quality**, turn **Pika Flex Turbo** and **Sol-Attn Sparse Attention** off, start with the native **20-step** baseline, and select **Enable Refine**. Time and results depend on your hardware and shot.
+For a practical balance of quality and render time, the maintainers recommend:
+
+1. In **Output & sampling**, choose **Near 720p (1280×704)** for landscape or **Vertical 720p (704×1280)** for portrait.
+2. Use the **Original H3** checkpoint family and **Original quality** render method.
+3. Select the matching **Pika Flex Turbo · 8-step HD** variant and select **Enable Refine**. Sol-Attn remains available on compatible servers.
+
+The 720p-class canvas specifies the first pass. Refine adds its own latent upscale and sampling pass. [Canvas and refinement behavior](RESOLUTION_AND_SAME_TAKE.md).
 
 2-step Draft targets fast framing/motion iteration; 4-step targets speed; 8-step HD targets detail and can better preserve audio. Fewer steps may reduce motion, fine detail or audio quality; this does not guarantee the same result as Original. No trigger word is required. The publisher combines Pika Flex style/motion with LightX2V distillation; do not stack another Turbo adapter.
 
