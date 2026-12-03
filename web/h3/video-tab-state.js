@@ -21,7 +21,7 @@
     if(state.busy||state.projectLoading)return;
     if(!confirm('Clear this working scene’s inputs and settings? Saved project setups and videos remain unchanged.'))return;
     try{
-      await withProjectLoading(async()=>{await pending.catch(()=>{});state.tabDraftRestoreError=null;await hydrateProjectDraft({...emptyWorkspaceDraft(),scene_name:$('sceneName')?.value||''});});
+      await withProjectLoading(async()=>{await pending.catch(()=>{});state.tabDraftRestoreError=null;await hydrateProjectDraft({...emptyWorkspaceDraft(),scene_name:$('sceneName')?.value||''},{recommendedDefaults:true});});
       last='';await flush(true);if(failed)throw Error('The cleared setup could not be saved on this device. Retry before refreshing.');info('Working setup cleared. Saved scenes and videos remain.');
     }catch(error){status.textContent='Could not clear this setup: '+error.message;info(error.message,true);}
   }

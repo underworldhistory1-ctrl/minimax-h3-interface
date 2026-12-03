@@ -4,6 +4,7 @@ Studio builds the workflow from current controls; users do not choose a workflow
 
 ## Automatic transitions
 
+- New video scenes apply the [recommended Pika setup](PIKA_FLEX.md#tested-8-step-hd-setup) using installed capabilities. A saved or inherited setup keeps its own render settings.
 - Pika selects Original (or retains explicitly selected Singularity v2 in References), Native, matching 2/4/8 steps, Euler/simple, CFG 1, denoise 1, video shift 6 for FL2VA or 12 for Ref2VA, audio shift 3 and strength 1. Conflicting adapters and extra passes are disabled. Mode changes select the corresponding installed family and preserve Lite versus full; Draft has no FL2VA counterpart and is disabled when leaving References. Leaving Pika restores the prior setup under the new selection's restrictions.
 - Turbo switches between Text/Frames Turbo v4 and References LightX2V 8-step when available. Unsupported profiles return to Native. Managed methods apply their required sampling settings.
 - Saved projects restore atomically. Unsupported saved combinations remain visible and block submission; restore does not silently replace the saved model or delete inputs.

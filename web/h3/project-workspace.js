@@ -388,7 +388,7 @@ async function newWorkingScene(){
     if(typeof H3VideoTabState!=='undefined')await H3VideoTabState.settle();
     if(!projectCtrl.currentProject&&(allInputItems().length||$('prompt').value.trim()||Object.values(state.prompts||{}).some(prompt=>typeof prompt==='string'&&prompt.trim())||state.continuation))await ensureWorkingProject();
     if(projectCtrl.currentProject)await saveWorkspaceDraft();
-    detachWorkingProject();await hydrateProjectDraft(emptyWorkspaceDraft());
+    detachWorkingProject();await hydrateProjectDraft(emptyWorkspaceDraft(),{recommendedDefaults:true});
     await H3TabDraftStore.save(tabProjectDraftKey('unassigned'),captureProjectDraft(true));
   });
   setWorkspaceView('studio');$('resultCard').classList.add('hidden');showStageMessage('New scene','Write a prompt or attach references. A project is optional.');H3StudioUX.revealControl($('prompt'));$('prompt').focus();
@@ -428,7 +428,7 @@ async function createWorkspaceProject(name){
     let project=await projectCtrl.createProject(name,blank.canvas);
     try{project=await H3OrganizationUI.fileNewProject(project);}catch(error){info('Project created, but moving it to the selected folder failed: '+error.message,true);}
     H3ScenesUI.restore(project);state.current=null;state.currentClipId=null;
-    await hydrateProjectDraft(blank);updateProjectUI(project);
+    await hydrateProjectDraft(blank,{recommendedDefaults:true});updateProjectUI(project);
   });
   setWorkspaceView('studio');$('videoActionsDialog').close();showStageMessage('Project workspace',name);$('newProjectName').value='';
 }

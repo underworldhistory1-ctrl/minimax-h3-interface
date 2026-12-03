@@ -1,16 +1,135 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>H3 Interface — Local AI Video and Image Workspace</title>
-<meta name="description" content="Create MiniMax H3 video with native audio and Qwen images on your own GPU. Adaptive ComfyUI workflows, character references, storyboards and saved scenes.">
-<meta name="robots" content="index,follow"><link rel="canonical" href="https://underworldhistory1-ctrl.github.io/minimax-h3-interface/">
-<meta property="og:type" content="website"><meta property="og:title" content="H3 Interface"><meta property="og:description" content="Your GPU. One workspace for video, images, references and reusable scenes."><meta property="og:url" content="https://underworldhistory1-ctrl.github.io/minimax-h3-interface/"><meta property="og:image" content="https://underworldhistory1-ctrl.github.io/minimax-h3-interface/social-preview.png"><meta property="og:image:width" content="1280"><meta property="og:image:height" content="640"><meta property="og:image:alt" content="H3 Interface: character references, adaptive workflows and native audio on your own GPU"><meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "H3 Interface", "applicationCategory": "MultimediaApplication", "operatingSystem": "Windows, Linux", "url": "https://underworldhistory1-ctrl.github.io/minimax-h3-interface/", "codeRepository": "https://github.com/underworldhistory1-ctrl/minimax-h3-interface", "license": "https://github.com/underworldhistory1-ctrl/minimax-h3-interface/blob/main/LICENSE", "description": "A self-hosted MiniMax H3 video and Qwen Image workspace with adaptive workflow configuration, reference controls and saved scenes."}</script><link rel="stylesheet" href="style.css"></head>
-<body><header><a class="logo" href="./">H3 <span>INTERFACE</span></a><nav aria-label="Main"><a href="#workflow">Workflow</a><a href="#install">Install</a><a href="#trust">Trust</a><a href="https://github.com/underworldhistory1-ctrl/minimax-h3-interface">GitHub ↗</a></nav></header>
-<main><section class="hero"><p class="eyebrow">SELF-HOSTED • WORKFLOW-AWARE • OPEN SOURCE</p><h1>Bring your shot.<br><em>Connect the rest.</em></h1><p class="intro">A complete browser workspace for MiniMax H3 video with native audio and Qwen Image creation. Work on your own NVIDIA machine or GPU server, with no commercial API key required for generation.</p><div class="actions"><a class="button" href="https://github.com/underworldhistory1-ctrl/minimax-h3-interface#get-started">Get started ↗</a><a href="https://github.com/underworldhistory1-ctrl/minimax-h3-interface/releases/latest">Latest release</a></div><div class="pipeline" aria-label="Creation workflow"><span>Brief + references</span><b>→</b><span>Adaptive workflow</span><b>→</b><span>Video + native audio</span></div></section>
-<section id="workflow"><p class="eyebrow">ONE CONNECTED WORKSPACE</p><h2>Make choices. Build the graph automatically.</h2><p>Supported selections configure the connected ComfyUI workflow. Compatibility rules apply required settings, preserve saved choices and block unresolved conflicts before rendering.</p><div class="cards"><article><h3>Direct with references</h3><p>Group pictures of one character, add instructions, guide from storyboards and preview selected video or audio ranges.</p></article><article><h3>Choose your route</h3><p>Text, first/last frames, references, supported LoRAs, ControlNet, continuation and refinement have explicit workflow contracts.</p></article><article><h3>Keep your work</h3><p>Projects, scenes, reusable Elements, independent Reuse setups and portable exports preserve your creative setup.</p></article><article><h3>Create supporting images</h3><p>Use a separate Qwen Image creation and editing workspace, then bring the approved image into a shot.</p></article></div><p class="note">Automation uses deterministic configuration rules. Optional AI prompt preparation requires a configured local or remote model. Output quality still needs creative review; unknown LoRA requirements cannot be inferred automatically.</p></section>
-<section id="install"><p class="eyebrow">RUN IT YOURSELF</p><h2>Review. Install. Create.</h2><p>Start from the source outside ComfyUI’s custom_nodes folder. The launcher prepares supported dependencies and resumes model downloads. Model weights need substantial storage, RAM and VRAM.</p><pre><code>git clone https://github.com/underworldhistory1-ctrl/minimax-h3-interface.git
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>MiniMax H3 Interface | Pika Flex Turbo, Video with Audio &amp; Qwen Image</title>
+  <meta name="description" content="Run MiniMax H3 video with native audio, Pika Flex Turbo LoRAs and Qwen Image 2.1 on your NVIDIA GPU. See the Studio, tested settings and production clips.">
+  <link rel="canonical" href="https://underworldhistory1-ctrl.github.io/minimax-h3-interface/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="MiniMax H3 Interface">
+  <meta property="og:description" content="Self-hosted video with native audio, Pika Flex Turbo and Qwen Image 2.1. See the Studio and watch two creator-supplied clips.">
+  <meta property="og:url" content="https://underworldhistory1-ctrl.github.io/minimax-h3-interface/">
+  <meta property="og:image" content="https://underworldhistory1-ctrl.github.io/minimax-h3-interface/social-preview.png">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="640">
+  <meta property="og:image:alt" content="MiniMax H3 Interface alongside a still from the desert procession production example">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="MiniMax H3 Interface">
+  <meta name="twitter:description" content="Self-hosted MiniMax H3 with Pika Flex Turbo. Explore the tested setup and watch production examples.">
+  <meta name="twitter:image" content="https://underworldhistory1-ctrl.github.io/minimax-h3-interface/social-preview.png">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "MiniMax H3 Interface",
+      "applicationCategory": "MultimediaApplication",
+      "operatingSystem": "Windows, Linux",
+      "url": "https://underworldhistory1-ctrl.github.io/minimax-h3-interface/",
+      "sameAs": "https://github.com/underworldhistory1-ctrl/minimax-h3-interface",
+      "license": "https://github.com/underworldhistory1-ctrl/minimax-h3-interface/blob/main/LICENSE",
+      "screenshot": "https://underworldhistory1-ctrl.github.io/minimax-h3-interface/workspace/video-studio.webp",
+      "featureList": ["MiniMax H3 video with native audio", "Pika Flex Turbo acceleration", "Qwen Image 2.1 creation and editing", "ComfyUI reference-to-video workflows"]
+    }
+  </script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header wrap">
+    <a class="logo" href="./"><span aria-hidden="true">H3</span> Interface</a>
+    <nav aria-label="Main">
+      <a href="#examples">Examples</a>
+      <a href="#pika">Pika setup</a>
+      <a href="#install">Install</a>
+      <a href="https://github.com/underworldhistory1-ctrl/minimax-h3-interface">GitHub</a>
+    </nav>
+  </header>
+  <main class="wrap">
+    <section class="hero" aria-labelledby="title">
+      <div class="hero-copy">
+        <h1 id="title">MiniMax H3<br>Interface</h1>
+        <p class="intro">Generate video with native audio, accelerate with Pika Flex Turbo, and create or edit stills with Qwen Image 2.1. Run Studio on your own NVIDIA machine or GPU server.</p>
+        <div class="actions">
+          <a class="button" href="#install">Install Studio</a>
+          <a href="#studio">See the interface</a>
+        </div>
+      </div>
+      <a class="hero-shot" href="#reference-shot">
+        <img src="workspace/reference-shot-poster.webp" width="1280" height="720" alt="" fetchpriority="high">
+        <span>▶ &nbsp; Watch Desert procession</span>
+      </a>
+    </section>
+    <section id="examples" aria-labelledby="examples-title">
+      <h2 id="examples-title">Production examples</h2>
+      <p class="lede">Two clips supplied by the maintainers. The Hisoka example is an excerpt from an edited reel.</p>
+      <div class="clips">
+        <article>
+          <video controls preload="none" playsinline poster="workspace/hisoka-poster.webp" aria-label="Hisoka production reel excerpt">
+            <source src="workspace/hisoka.mp4" type="video/mp4">
+          </video>
+          <div class="clip-info"><h3>Hisoka production reel</h3><a href="workspace/hisoka.mp4">Open MP4</a></div>
+        </article>
+        <article id="reference-shot">
+          <video controls preload="none" playsinline poster="workspace/reference-shot-poster.webp" aria-label="Desert procession production clip">
+            <source src="workspace/reference-shot.mp4" type="video/mp4">
+          </video>
+          <div class="clip-info"><h3>Desert procession</h3><a href="workspace/reference-shot.mp4">Open MP4</a></div>
+        </article>
+      </div>
+    </section>
+    <section id="pika" class="split" aria-labelledby="pika-title">
+      <div>
+        <h2 id="pika-title">The tested Pika setup</h2>
+        <p class="lede">Start with Pika Flex Turbo 8-step HD. In the maintainers’ tested shots, Refine cleared visible shimmer and sharpened soft details. Review each take after the extra sampling pass.</p>
+        <p><a href="https://github.com/underworldhistory1-ctrl/minimax-h3-interface/blob/main/docs/PIKA_FLEX.md#tested-8-step-hd-setup">Full Pika setup and compatibility</a></p>
+      </div>
+      <dl class="recipe">
+        <div><dt>Render method</dt><dd>Original quality</dd></div>
+        <div><dt>Checkpoint family</dt><dd>Original H3</dd></div>
+        <div><dt>Pika Flex Turbo</dt><dd>8-step HD</dd></div>
+        <div><dt>Sol-Attn Sparse Attention</dt><dd>Enable when available</dd></div>
+        <div><dt>Generative refinement</dt><dd>Enable Refine</dd></div>
+      </dl>
+    </section>
+    <section id="quality" class="split" aria-labelledby="quality-title">
+      <div>
+        <h2 id="quality-title">Native + Refine</h2>
+        <p class="lede">The maintainers’ quality-first recommendation when a longer render is acceptable.</p>
+      </div>
+      <dl class="recipe">
+        <div><dt>Checkpoint and render method</dt><dd>Original H3 · Original quality</dd></div>
+        <div><dt>Native sampling</dt><dd>20 steps</dd></div>
+        <div><dt>Pika Flex Turbo and Sol-Attn</dt><dd>Off</dd></div>
+        <div><dt>Generative refinement</dt><dd>Enable Refine</dd></div>
+      </dl>
+    </section>
+    <section id="studio" aria-labelledby="studio-title">
+      <h2 id="studio-title">Inside Studio</h2>
+      <p class="lede">Direct from text, first and last frames, or named images, video and audio. Studio assembles the matching ComfyUI graph and saves settings with your projects and takes.</p>
+      <a class="workspace" href="workspace/video-studio.webp"><img src="workspace/video-studio.webp" width="1600" height="1030" loading="lazy" alt="Create Video in References mode with character and storyboard cards and the queue panel"></a>
+      <div class="workspace-links"><a href="workspace/pika-flex.webp">Pika Flex Turbo controls</a><a href="workspace/qwen-image.webp">Qwen Image 2.1 workspace</a></div>
+    </section>
+    <section id="install" class="split" aria-labelledby="install-title">
+      <div>
+        <h2 id="install-title">Run Studio on your GPU</h2>
+        <p class="lede">Clone outside ComfyUI’s custom_nodes directory. Use the launcher's preflight to see required downloads. Open <code>/extensions/h3_studio/index.html</code> on your ComfyUI server after installation.</p>
+        <div class="actions">
+          <a class="button" href="https://github.com/underworldhistory1-ctrl/minimax-h3-interface/blob/main/docs/INSTALL.md">Installation guide</a>
+          <a href="https://github.com/underworldhistory1-ctrl/minimax-h3-interface/releases/latest">Latest release</a>
+        </div>
+      </div>
+      <div>
+        <h3>Linux</h3>
+        <pre><code>git clone https://github.com/underworldhistory1-ctrl/minimax-h3-interface.git
 cd minimax-h3-interface
-bash launcher.sh --comfy-root /path/to/ComfyUI --models-root /path/to/models</code></pre><p>Windows: <code>./launcher.ps1 -ComfyRoot C:/path/to/ComfyUI</code></p><div class="actions"><a class="button" href="https://github.com/underworldhistory1-ctrl/minimax-h3-interface/blob/main/docs/INSTALL.md">Installation guide</a><a href="https://github.com/underworldhistory1-ctrl/minimax-h3-interface/blob/main/docs/REFERENCE_CONTROLS.md">Reference controls</a></div></section>
-<section id="trust"><p class="eyebrow">INSPECTABLE BY DESIGN</p><h2>Know what runs on your machine.</h2><p>The installer source, compatibility pins, tests and release history are public. The default updater follows official main; use <code>--no-update</code> when you need to retain reviewed source. Model checks and Git pins do not replace a fully locked dependency supply chain.</p><div class="links"><a href="https://github.com/underworldhistory1-ctrl/minimax-h3-interface/blob/main/install.ps1">Windows installer source ↗</a><a href="https://github.com/underworldhistory1-ctrl/minimax-h3-interface/blob/main/deploy/bootstrap_h3_server.sh">Linux installer source ↗</a><a href="https://github.com/underworldhistory1-ctrl/minimax-h3-interface/blob/main/docs/PROVENANCE_AND_INSTALLER.md">Provenance and installer behavior ↗</a><a href="https://github.com/underworldhistory1-ctrl/minimax-h3-interface/actions/workflows/verify.yml">Windows / Linux CI ↗</a></div><p class="note">Source tests, browser acceptance and GPU output evidence are reported separately. No software project can promise every possible combination is free of bugs. Default access is local; public GPU deployments need access protection.</p></section>
-<section class="closing"><h2>Your next shot starts here.</h2><a class="button" href="https://github.com/underworldhistory1-ctrl/minimax-h3-interface">Explore H3 Interface ↗</a></section></main>
-<footer><p>H3 Interface is developed by underworldhistory1-ctrl and contributors, building on the MIT-licensed <a href="https://github.com/CharlesMod/h3-studio">CharlesMod H3 Studio foundation</a>. Original notices are preserved.</p><p>Built with MiniMax H3, Qwen Image and ComfyUI. These projects, model weights and external node packs retain their respective licenses. <a href="https://github.com/underworldhistory1-ctrl/minimax-h3-interface/blob/main/LICENSE">MIT source license</a> · <a href="sitemap.xml">Sitemap</a></p></footer></body></html>
+bash launcher.sh --comfy-root /path/to/ComfyUI --models-root /path/to/models</code></pre>
+        <h3>Windows PowerShell</h3>
+        <pre><code>./launcher.ps1 -ComfyRoot C:/path/to/ComfyUI</code></pre>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap">
+    <p>Developed independently on MiniMax H3, Qwen Image and ComfyUI, building on the MIT-licensed <a href="https://github.com/CharlesMod/h3-studio">CharlesMod H3 Studio foundation</a>. <a href="https://github.com/underworldhistory1-ctrl/minimax-h3-interface/blob/main/LICENSE">MIT source license</a> · <a href="https://github.com/underworldhistory1-ctrl/minimax-h3-interface/discussions">Discussions</a></p>
+  </footer>
+</body>
+</html>

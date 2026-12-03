@@ -1,5 +1,16 @@
 # Changelog
 
+## 2.18.0 — Recommended Pika setup and production examples (2026-12-03)
+
+- Start new video scenes with Original H3 and the matching Pika Flex Turbo 8-step HD adapter. Enable Sol-Attn and Refine when the runtime supports them. Preserve saved setups, inherited project controls and Reuse.
+- Show the setup in the launcher and Studio Updates, alongside Native + Refine as the quality-first recommendation. Use the native baseline when the matching Pika adapter or sampler is unavailable.
+- Set timestamps on image, audio and video reference cards with native guide capabilities. Audio cards also offer an appearance timestamp.
+- Use existing Project Elements in the Qwen Image 2.1 workspace with image-specific names, roles and instructions.
+- Use Pika Flex Turbo with supported latent refinement or Extend workflows. Extend fits the canvas to the source and clears incompatible refinement, control and soundtrack reuse.
+- Allow supported creative adapters, including Combat V2 and Anime → Realism, alongside matching Pika variants.
+- Fix legacy Pika Reuse settings that could freeze Generate, stop removed references from reappearing, and prevent false scene revision conflicts after draft edits.
+- Refresh the public project page and setup guidance with screenshots of the current Studio.
+
 ## 2.17.3 — Measured setups and Discussions (2026-11-15)
 
 - Show searchable measured setup groups, ranges and counts beside video/image settings. Distinguish similar video observations from exact settings and keep untested image setups unmeasured.

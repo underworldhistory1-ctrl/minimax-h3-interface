@@ -165,6 +165,23 @@ function restorePikaSampling(){
   if(window.H3ConfigurationUI)H3ConfigurationUI.refresh();
 }
 function selectedPika(){return H3Configuration.pikaVariant((state.loras||[]).find(x=>x.enabled&&H3Configuration.pikaVariant(x.name))?.name);}
+function applyRecommendedVideoDefaults(){
+  if(!state.recommendedVideoDefaultsPending||!state.lorasLoaded||!state.nodesReady||!state.modelsReady||state.busy)return;
+  state.recommendedVideoDefaultsPending=false;
+  const caps=state.labCapabilities||{};
+  const samplers=caps.sampling_options?.samplers||[];
+  const family=state.mode==='refs'?'ref2va':'fl2va';
+  const adapter=state.loras.find(item=>{
+    const variant=H3Configuration.pikaVariant(item.name);
+    return variant?.family===family&&variant.variant==='hd';
+  });
+  if(!adapter||!selectedModelReady()||state.nodesReady.LoraLoaderModelOnly!==true||
+     !samplers.includes('euler')||!caps.sampling_options?.schedulers?.includes('simple'))return;
+  state.sparseAttention=caps.sparse_attention_ready===true?{...H3Configuration.SPARSE_DEFAULTS,enabled:true}:{};
+  $('enableRefine').checked=caps.refine_ready===true&&samplers.includes('res_multistep');
+  applyAdapterSelection(adapter,true);
+  saveDraft();
+}
 function loraModeCompatible(name,mode){
   return H3Configuration.loraModeCompatible(name,mode);
 }
@@ -251,7 +268,7 @@ function updateMethodAvailability(){
 function renderMethodInfo(){
   const value=method(),steps=Number($("steps").value),pika=H3Configuration.pikaWorkflow(selectionSpec()),info=pika||methodInfo[value]||{title:'Unavailable method',detail:'Select a supported render method before generating.'};
   const nativeOption=[...$('renderMethod').options].find(option=>option.value==='native');
-  if(nativeOption)nativeOption.textContent=pika?pika.title:'Original quality · recommended';
+  if(nativeOption)nativeOption.textContent=pika?'Original quality · '+pika.title:'Original quality';
   $("steps").min=selectedPika()?String(selectedPika().steps):value==="turbo"?"4":"8";
   $("steps").max=selectedPika()?String(selectedPika().steps):["turbo","turbo_ref"].includes(value)?"8":"100";
   $("stepPresets").hidden=!!selectedPika()||["turbo","turbo_ref"].includes(value);
@@ -534,6 +551,7 @@ async function loadLoras(){
     const managed=state.loras.find(item=>item.name===turboName);if(managed)managed.enabled=false;
     if(selectedPika()&&typeof $ === 'function')$("steps").value=String(selectedPika().steps);
     state.lorasLoaded=true;
+    if(typeof applyRecommendedVideoDefaults==='function')applyRecommendedVideoDefaults();
     if(typeof syncRestoredAdapterStatus==='function')syncRestoredAdapterStatus();
     updateMethodAvailability();
     renderLoras();renderEstimates();
@@ -2638,4 +2656,8 @@ pollQueue();
 state.projectLoading=true;refreshLabControls();
 addEventListener('DOMContentLoaded',()=>initProjectController(),{once:true});
 
-for(const type of ["change","input"])document.addEventListener(type,event=>{if(!state.busy&&event.target.matches("input,select")&&event.target.id!=="prompt"&&!event.target.closest('.measured-timings'))renderEstimates();});
+for(const type of ["change","input","click"])document.addEventListener(type,event=>{
+  if(event.isTrusted&&event.target.closest('#modelConfiguration,#fold-generation-section,#fold-loras-section,[data-fold-key="fold-refinement-section"],#controlPanel,#sourcePanel')&&
+     event.target.closest('input,select,button'))state.recommendedVideoDefaultsPending=false;
+  if(type!=="click"&&!state.busy&&event.target.matches("input,select")&&event.target.id!=="prompt"&&!event.target.closest('.measured-timings'))renderEstimates();
+});

@@ -14,6 +14,7 @@ Reference mode supports the model's native image, video and audio slots. Roles a
 - Add an independent instruction to every reference role. Storyboard panel order is a separate field; a board is not automatically split into timed frames.
 - Storyboard sequence structure distinguishes a continuous take from separate shots. Spatial plan is a separate, experimental Picture role for layout/route diagrams; prefer describing its useful directions in text first. Neither choice turns drawings into exact camera trajectories. See [boards, plans and timed images](STORYBOARD_AND_SPATIAL_PLANS.md).
 - Preview the selected video/audio range before submitting. Playback stops at the selected end; video soundtrack selection remains independent of standalone audio references.
+- Use **Keyframe**, **Timed video** or **Timed audio** on a reference card to guide a specific time when the matching native capability is available. Audio roles also have an optional appearance timestamp.
 - Use Original resolution per image to bypass the wrapper's optional 2048-pixel resize. This preserves uploaded pixels, not the model's internal resolution: native reference encoding still follows its selected size policy, canvas and VRAM limits.
 - Scene save, local draft restoration and Reuse retain reference settings. Missing assets or incompatible settings must be resolved before generation.
 

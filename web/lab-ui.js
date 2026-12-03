@@ -272,16 +272,21 @@ async function hydrateWorkspaceDraft(project,{freshTab=false,reuse=false}={}){
   try{local=await H3TabDraftStore.load(scopeKey);}catch(error){if(controller!==projectCtrl||(state.activeProjectId||'unassigned')!==id)return false;state.tabDraftRestoreError=error.message;}
   if(controller!==projectCtrl||(state.activeProjectId||'unassigned')!==id||scopeKey!==tabProjectDraftKey(id))return false;
   const selectedDraft=typeof H3Scenes!=='undefined'?H3Scenes.draft(project,projectCtrl?.draftScope):project?.draft;
-  let draft=(!reuse&&local)||(selectedDraft&&Object.keys(selectedDraft).length?selectedDraft:null)||emptyWorkspaceDraft();
+  const blank=emptyWorkspaceDraft();
+  let draft=(!reuse&&local)||(selectedDraft&&Object.keys(selectedDraft).length?selectedDraft:null)||blank;
   if(!reuse&&!local&&!state.tabDraftRestoreError&&!new URL(location.href).searchParams.has('reuse')&&typeof H3ProjectSettings!=='undefined'){
-    if(freshTab&&!draft?.reuse_source)draft=emptyWorkspaceDraft();
+    if(freshTab&&!draft?.reuse_source)draft=blank;
     draft=H3ProjectSettings.inherit(draft,project);
   }
-  await hydrateProjectDraft(rebaseWorkspaceAssets(draft,project),{preserveFailedLocal:!!state.tabDraftRestoreError});
+  await hydrateProjectDraft(rebaseWorkspaceAssets(draft,project),{
+    preserveFailedLocal:!!state.tabDraftRestoreError,
+    recommendedDefaults:draft===blank&&!reuse&&!state.tabDraftRestoreError
+  });
   return true;
 }
-async function hydrateProjectDraft(draft,{preserveFailedLocal=false}={}){
+async function hydrateProjectDraft(draft,{preserveFailedLocal=false,recommendedDefaults=false}={}){
   if(!draft)return;
+  state.recommendedVideoDefaultsPending=false;
   if(!preserveFailedLocal)state.tabDraftRestoreError=null;
   state.tabRestoredView=draft.tab_view||null;
   if(typeof $==='function'&&$('sceneName'))$('sceneName').value=draft.scene_name||'';
@@ -354,6 +359,11 @@ async function hydrateProjectDraft(draft,{preserveFailedLocal=false}={}){
   if($('confirmEditedSetup'))$('confirmEditedSetup').hidden=!state.reuseUnresolved.length;
   if(state.restoreMissing.length)info("Project has unavailable inputs: "+state.restoreMissing.join(", ")+". Reattach them and Save before rendering.",true);
   for(const id of draft.tab_details||[])if($(id)?.tagName==='DETAILS')$(id).open=true;
+  if(epoch===state.hydrationEpoch&&controller===projectCtrl&&recommendedDefaults){
+    state.recommendedVideoDefaultsPending=true;
+    if(typeof applyRecommendedVideoDefaults==='function')applyRecommendedVideoDefaults();
+    renderLoras();renderEstimates();
+  }
 }
 async function refreshProjectList(){
   if(!projectCtrl)return;const controller=projectCtrl,epoch=state.projectListEpoch=(state.projectListEpoch||0)+1;

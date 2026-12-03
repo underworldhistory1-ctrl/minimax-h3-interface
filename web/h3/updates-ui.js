@@ -32,6 +32,39 @@
   const badge = button.querySelector('[data-update-badge]'), errorBox = find('[data-error]');
   const notice = document.createElement('span'); notice.className = 'h3-update-announcement';
   notice.setAttribute('role', 'status'); notice.setAttribute('aria-live', 'polite'); tools.append(notice);
+  const setupMessage = 'New video scenes start with Original H3 and Pika Flex Turbo 8-step HD when the matching adapter is installed. Sol-Attn Sparse Attention and Refine turn on when supported. For the quality-first setup, turn Pika Flex Turbo and Sol-Attn off and keep Refine enabled. Saved scenes and Reuse keep their settings.';
+  const setupLink = 'https://github.com/underworldhistory1-ctrl/minimax-h3-interface/blob/main/docs/PIKA_FLEX.md#tested-8-step-hd-setup';
+  const setupNote = document.createElement('p');
+  setupNote.className = 'h3-update-copy';
+  setupNote.append(setupMessage + ' ');
+  const setupGuide = document.createElement('a');
+  setupGuide.href = setupLink; setupGuide.target = '_blank'; setupGuide.rel = 'noopener noreferrer';
+  setupGuide.textContent = 'See the recommended setup'; setupNote.append(setupGuide);
+  find('[data-copy]').before(setupNote);
+  const releaseNotice = document.createElement('aside');
+  releaseNotice.className = 'h3-release-notice';
+  releaseNotice.hidden = true;
+  const releaseText = document.createElement('span');
+  releaseText.setAttribute('role', 'status');
+  const details = document.createElement('button');
+  details.type = 'button'; details.className = 'button alt small'; details.textContent = 'See setup';
+  details.addEventListener('click', () => button.click());
+  const dismiss = document.createElement('button');
+  dismiss.type = 'button'; dismiss.className = 'button alt small'; dismiss.textContent = 'Dismiss';
+  dismiss.addEventListener('click', () => { releaseNotice.hidden = true; button.focus(); });
+  releaseNotice.append(releaseText, details, dismiss); header.after(releaseNotice);
+  let releaseAnnounced = false;
+  function announceRecommendation() {
+    if (releaseAnnounced) return;
+    releaseAnnounced = true;
+    const key = 'h3studio.notice.recommended-video.2.18.0';
+    try {
+      if (localStorage.getItem(key)) return;
+      localStorage.setItem(key, 'seen');
+    } catch {}
+    releaseText.textContent = 'Studio 2.18 introduces the recommended Pika Flex Turbo 8-step HD setup for new video scenes.';
+    releaseNotice.hidden = false;
+  }
   let target = null, pending = false, last = null, timer = null, detection = null, lastCheck = 0;
   const blocked = () => ['running', 'restart_required', 'recovery_required'].includes(last?.state);
   function serverPath(path) {
@@ -98,6 +131,7 @@
     button.title = available ? 'A Studio update is available' : 'Check Studio updates';
     if (available && previousTarget !== data.target) notice.textContent = 'A new Studio update is available.';
     if (!available) notice.textContent = '';
+    if (['current', 'completed', 'manual'].includes(data.state)) announceRecommendation();
     const revisions = find('.h3-update-revisions');
     revisions.hidden = !data.current;
     find('[data-current]').textContent = data.current?.slice(0, 12) || '';

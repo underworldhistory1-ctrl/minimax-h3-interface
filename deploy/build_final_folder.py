@@ -35,6 +35,8 @@ SOURCE_FILES = (
     "docs/ORGANIZATION_AND_REUSE.md", "docs/organization/organized-projects.png", "docs/organization/organized-elements.png", "docs/organization/reused-setup.png", "docs/organization/missing-reuse-blocked.png", "docs/organization/organization-mobile.png", "docs/organization/verification.json",
     "docs/PROJECT_WORKSPACE.md", "docs/SEED_AND_DURATION.md", "docs/FINAL_AUDIT.md", "docs/COMPATIBILITY_MATRIX.md", "docs/social-preview.png",
     "docs/demo/interface-elements.png", "docs/demo/interface-references.png", "docs/demo/interface-motioncache.png",
+    "site/workspace/video-studio.webp", "site/workspace/pika-flex.webp", "site/workspace/qwen-image.webp",
+    "site/workspace/hisoka-poster.webp", "site/workspace/reference-shot-poster.webp",
     "docs/demo/spectrum-preview.jpg", "docs/demo/motioncache-preview.jpg",
     "docs/demo/spectrum-no-lora.mp4", "docs/demo/motioncache-no-lora.mp4",
     "workflows/h3_t2v_ui.json", "workflows/h3_t2v_api.json",

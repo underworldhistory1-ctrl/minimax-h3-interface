@@ -22,7 +22,7 @@ Every attached reference card has an Insert button for its `@name`. Prompt chips
 
 ## Model and LoRA choices
 
-The output canvas and sampling settings feed the actual graph. Changing model, mode, method or a managed adapter resolves supported settings through the shared selection rules; unsupported restored intent blocks generation. Original is the default. Pika, Turbo, Spectrum, MotionCache, model profiles and refinement retain their documented capability and compatibility gates. Installed adapters are off unless explicitly selected. Required known trigger words are compiled automatically. See [selection rules](MATLOW_AND_SELECTIONS.md) and [compatibility](COMPATIBILITY_MATRIX.md) for the current contracts.
+The output canvas and sampling settings feed the actual graph. Changing model, mode, method or a managed adapter resolves supported settings through the shared selection rules. New scenes use the [recommended Pika setup](PIKA_FLEX.md#tested-8-step-hd-setup) where supported. The native baseline is used when the matching Pika adapter or sampler is unavailable. Saved setups retain their selections. Required known trigger words are compiled automatically. See [selection rules](MATLOW_AND_SELECTIONS.md) and [compatibility](COMPATIBILITY_MATRIX.md).
 
 The default 20-step graph does not use Turbo, cache, or sparse attention. Max reference image detail is the References default for identity fidelity; it does not raise output resolution. Higher direct generation canvases are experimental; same-take enlargement is a separate export operation.
 
