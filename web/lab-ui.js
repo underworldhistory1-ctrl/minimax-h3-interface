@@ -53,8 +53,13 @@ function mergeProjectAssetDescriptors(assets,items){
   return [...merged.values()];
 }
 async function refreshLabCapabilities(){
-  try{state.labCapabilities=await (await fetch(api("/h3_studio/lab/capabilities"))).json();}
-  catch{state.labCapabilities={add_guide:false,continuation_ready:false,missing_reasons:["Lab readiness unavailable"]};}
+  state.labCapabilitiesLoaded=false;
+  try{
+    const response=await fetch(api("/h3_studio/lab/capabilities"));
+    if(!response.ok)throw Error("Lab readiness unavailable");
+    state.labCapabilities=await response.json();
+    state.labCapabilitiesLoaded=true;
+  }catch{state.labCapabilities={add_guide:false,continuation_ready:false,missing_reasons:["Lab readiness unavailable"]};}
   try{const response=await fetch(api("/object_info/MiniMaxH3AddGuide"));if(response.ok){const schemas=await response.json();const input=schemas.MiniMaxH3AddGuide?.input||{};const fields={...input.required,...input.optional};state.labCapabilities.guide_audio=!!fields.audio;state.labCapabilities.guide_video=!!fields.image&&!!state.nodesReady?.LoadVideo&&!!state.nodesReady?.GetVideoComponents;}}
   catch{}
   refreshLabControls();
@@ -253,7 +258,7 @@ function tabProjectDraftKey(projectId){const scope=projectCtrl?.draftScope;retur
 function captureProjectDraft(local=false){
   const clone=v=>v&&typeof v==='object'?(typeof structuredClone==='function'?structuredClone(v):JSON.parse(JSON.stringify(v))):v;
   const descriptor=item=>item?Object.fromEntries(Object.entries(item).filter(([key])=>!(local&&!item.assetId?["url","previewUrl","meta","uploadProgress","uploadReady","originalPreviewUrl"]:["file","url","previewUrl","meta","uploadProgress","uploadReady","originalPreviewUrl"]).includes(key))):null;
-  return {version:1,scene_name:$('sceneName')?.value||'',...(local?{tab_view:typeof workspaceView==='string'?workspaceView:'studio',tab_details:[...document.querySelectorAll('details[id]')].filter(el=>el.open).map(el=>el.id)}:{}),mode:state.mode,prompts:{...state.prompts,[state.mode]:$("prompt").value},canvas:{width:state.width,height:state.height},
+  return {version:1,scene_name:$('sceneName')?.value||'',...(local?{tab_view:typeof workspaceView==='string'?workspaceView:'studio',tab_details:[...document.querySelectorAll('details[id]')].filter(el=>el.open).map(el=>el.id),...(state.recommendedVideoDefaultsPending?{recommended_defaults_pending:true}:{})}:{}),mode:state.mode,prompts:{...state.prompts,[state.mode]:$("prompt").value},canvas:{width:state.width,height:state.height},
     promptMode:$("promptMode").value,frameFit:$("frameFit").value,fitImages:$("fitImages").checked,fitFrames:$("fitFrames").checked,first:descriptor(state.first),last:descriptor(state.last),
     configuration:{modelProfile:state.modelProfile||"original",checkpoint:state.reuseCheckpoint||state.checkpoint,hybridPreset:state.hybridPreset||"none",sampling:clone(state.sampling||{}),nodeOptions:clone(state.nodeOptions||{}),audioRefinement:clone(state.audioRefinement||{}),sparseAttention:clone(state.sparseAttention||{}),dials:clone(state.dials||[]),refinement:clone(state.refinement||{}),refineScale:state.refineScale??1.25,preserveReferenceAudio:!!state.preserveReferenceAudio,preserveAudioSource:state.preserveAudioSource||null,styleDirection:state.styleDirection},
     refs:state.refs.map(descriptor),dismissedCatalogAssets:[...(state.dismissedCatalogAssets||[])],guides:state.guides.map(descriptor),continuation:clone(state.continuation),
@@ -272,16 +277,21 @@ async function hydrateWorkspaceDraft(project,{freshTab=false,reuse=false}={}){
   try{local=await H3TabDraftStore.load(scopeKey);}catch(error){if(controller!==projectCtrl||(state.activeProjectId||'unassigned')!==id)return false;state.tabDraftRestoreError=error.message;}
   if(controller!==projectCtrl||(state.activeProjectId||'unassigned')!==id||scopeKey!==tabProjectDraftKey(id))return false;
   const selectedDraft=typeof H3Scenes!=='undefined'?H3Scenes.draft(project,projectCtrl?.draftScope):project?.draft;
-  let draft=(!reuse&&local)||(selectedDraft&&Object.keys(selectedDraft).length?selectedDraft:null)||emptyWorkspaceDraft();
+  const blank=emptyWorkspaceDraft();
+  let draft=(!reuse&&local)||(selectedDraft&&Object.keys(selectedDraft).length?selectedDraft:null)||blank;
   if(!reuse&&!local&&!state.tabDraftRestoreError&&!new URL(location.href).searchParams.has('reuse')&&typeof H3ProjectSettings!=='undefined'){
-    if(freshTab&&!draft?.reuse_source)draft=emptyWorkspaceDraft();
+    if(freshTab&&!draft?.reuse_source)draft=blank;
     draft=H3ProjectSettings.inherit(draft,project);
   }
-  await hydrateProjectDraft(rebaseWorkspaceAssets(draft,project),{preserveFailedLocal:!!state.tabDraftRestoreError});
+  await hydrateProjectDraft(rebaseWorkspaceAssets(draft,project),{
+    preserveFailedLocal:!!state.tabDraftRestoreError,
+    recommendedDefaults:!reuse&&!state.tabDraftRestoreError&&(draft===blank||local?.recommended_defaults_pending===true)
+  });
   return true;
 }
-async function hydrateProjectDraft(draft,{preserveFailedLocal=false}={}){
+async function hydrateProjectDraft(draft,{preserveFailedLocal=false,recommendedDefaults=false}={}){
   if(!draft)return;
+  if(typeof stopRecommendedVideoDefaults==='function')stopRecommendedVideoDefaults();
   if(!preserveFailedLocal)state.tabDraftRestoreError=null;
   state.tabRestoredView=draft.tab_view||null;
   if(typeof $==='function'&&$('sceneName'))$('sceneName').value=draft.scene_name||'';
@@ -354,6 +364,12 @@ async function hydrateProjectDraft(draft,{preserveFailedLocal=false}={}){
   if($('confirmEditedSetup'))$('confirmEditedSetup').hidden=!state.reuseUnresolved.length;
   if(state.restoreMissing.length)info("Project has unavailable inputs: "+state.restoreMissing.join(", ")+". Reattach them and Save before rendering.",true);
   for(const id of draft.tab_details||[])if($(id)?.tagName==='DETAILS')$(id).open=true;
+  if(epoch===state.hydrationEpoch&&controller===projectCtrl&&recommendedDefaults){
+    state.followRecommendedVideoDefaults=true;
+    state.recommendedVideoDefaultsPending=true;
+    if(typeof applyRecommendedVideoDefaults==='function')applyRecommendedVideoDefaults();
+    renderLoras();renderEstimates();
+  }
 }
 async function refreshProjectList(){
   if(!projectCtrl)return;const controller=projectCtrl,epoch=state.projectListEpoch=(state.projectListEpoch||0)+1;

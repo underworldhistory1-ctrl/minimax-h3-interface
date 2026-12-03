@@ -1,18 +1,53 @@
-# H3 Interface
+# MiniMax H3 Interface
 
-**MiniMax H3 video with native audio. Qwen Image 2.1 creation and editing. One browser workspace on your own NVIDIA machine or GPU server.**
+**A self-hosted ComfyUI studio for MiniMax H3 video with native audio, Pika Flex Turbo acceleration, and Qwen Image 2.1 creation and editing.** Run it in your browser on a Windows or Linux NVIDIA machine or GPU server.
 
-Current software: **2.17.3** · [Install](docs/INSTALL.md) · [Launcher](docs/LAUNCHER.md) · [Compatibility](docs/COMPATIBILITY_MATRIX.md) · [Changelog](CHANGELOG.md)
+[Install](#get-started) · [Pika Flex Turbo](#pika-flex-turbo) · [Latest changes](#latest-changes) · [Project website](https://underworldhistory1-ctrl.github.io/minimax-h3-interface/) · [Discussions](https://github.com/underworldhistory1-ctrl/minimax-h3-interface/discussions)
 
-[![Superman above Earth — watch with audio](docs/demo/superman/video-poster.jpg)](docs/demo/superman/superman-excerpt.mp4)
+[![H3 Studio video workspace showing References mode, input cards and the video preview](site/workspace/video-studio.webp)](site/workspace/video-studio.webp)
 
-A creator-supplied storyboard and character reference guide this shot. [Watch the excerpt](docs/demo/superman/superman-excerpt.mp4) or [open the complete setup](docs/demo/superman/README.md). Examples demonstrate particular outputs, not guaranteed results for other prompts.
+Current Studio interface with example inputs. [See the Pika controls](site/workspace/pika-flex.webp) · [See the Qwen Image workspace](site/workspace/qwen-image.webp).
 
-[Public website](https://underworldhistory1-ctrl.github.io/minimax-h3-interface/) · [Installer transparency and provenance](docs/PROVENANCE_AND_INSTALLER.md) · [Reference controls](docs/REFERENCE_CONTROLS.md)
+## Start with this tested Pika setup
+
+| Control | Selection |
+| --- | --- |
+| **Render method** | **Original quality** |
+| **H3 checkpoint family** | **Original H3** |
+| **Pika Flex Turbo** | **8-step HD** for your input mode |
+| **Sol-Attn Sparse Attention** | Enable when the runtime reports it available |
+| **Generative refinement** | **Enable Refine** |
+
+In the maintainers’ tested shots, enabling Refine cleared the visible shimmer and sharpened soft details. Refine adds another sampling pass, so review each take for changes in motion and appearance. [Full setup and compatibility](docs/PIKA_FLEX.md#tested-8-step-hd-setup).
+
+For the maintainers’ quality-first option at a practical render speed, use **Original H3 → Original quality → Enable Refine**, with **Pika Flex Turbo** and **Sol-Attn** off. Start with the native 20-step baseline. [Native + Refine settings](docs/PIKA_FLEX.md#quality-first-native--refine).
+
+## Watch results
+
+| Hisoka production reel | Production reference shot |
+| --- | --- |
+| [![Hisoka production reel excerpt](site/workspace/hisoka-poster.webp)](https://underworldhistory1-ctrl.github.io/minimax-h3-interface/#examples) | [![Production reference shot](site/workspace/reference-shot-poster.webp)](https://underworldhistory1-ctrl.github.io/minimax-h3-interface/#reference-shot) |
+
+[Watch both clips with audio](https://underworldhistory1-ctrl.github.io/minimax-h3-interface/#examples) · [See a complete storyboard and reference setup](docs/demo/superman/README.md).
+
+## What you can create
+
+| Workflow | What Studio connects |
+| --- | --- |
+| **Text to video** | MiniMax H3 video and native audio from a prompt |
+| **Image to video** | Opening and closing frames with independent fit controls |
+| **Reference to video** | Named images, video and audio, character groups, storyboards and timed guides on compatible runtimes |
+| **Continue and refine** | Video extension from retained context and compatible latent refinement passes |
+| **Qwen Image 2.1** | Text-to-image and image editing with up to ten references, per-image instructions and reusable Project Elements |
+| **Project workflow** | Projects, scenes, shots, saved takes, Reuse and portable ZIP exports |
+
+Studio builds the ComfyUI graph from your choices and checks for missing capabilities and incompatible combinations before submitting. [Workflow guide](docs/UX_FLOW.md) · [Reference controls](docs/REFERENCE_CONTROLS.md) · [Compatibility matrix](docs/COMPATIBILITY_MATRIX.md).
 
 ## Get started
 
-Clone the source outside ComfyUI's `custom_nodes` directory:
+Clone the repository outside ComfyUI’s `custom_nodes` directory. The launcher installs the extension, prepares the supported runtime and resumes model downloads. Use its read-only preflight to see missing files and bytes before installing. Model weights require substantial storage, RAM and VRAM.
+
+**Linux**
 
 ```bash
 git clone https://github.com/underworldhistory1-ctrl/minimax-h3-interface.git
@@ -20,101 +55,30 @@ cd minimax-h3-interface
 bash launcher.sh --comfy-root /path/to/ComfyUI --models-root /path/to/models
 ```
 
-On Windows, use `./launcher.ps1 -ComfyRoot C:/path/to/ComfyUI`. The [installation guide](docs/INSTALL.md) covers Portable/source environments and first-time setup. Use the launcher's preflight mode to see exact missing downloads before installation. Weights are not bundled; repeat launches resume and reuse verified cached files.
+**Windows**
 
-Open `/extensions/h3_studio/index.html` at your ComfyUI address. The server root redirects to Studio; the header's **ComfyUI** link opens the technical node editor separately.
+```powershell
+git clone https://github.com/underworldhistory1-ctrl/minimax-h3-interface.git
+cd minimax-h3-interface
+./launcher.ps1 -ComfyRoot C:/path/to/ComfyUI
+```
 
-Start directly in Production, write a prompt, attach inputs and generate. **Save scene** or **Generate** creates a named workspace when needed. No manual graph or project setup is required.
+Add `--preflight` on Linux or `-Preflight` on Windows to preview the installation. See the [installation guide](docs/INSTALL.md) for NVIDIA requirements, supported ComfyUI layouts and options.
 
-## What you can create
+Open `/extensions/h3_studio/index.html` on your ComfyUI server. Choose **Text**, **Frames** or **References** under **Create Video**, or open **Create Image** for Qwen. **Save scene** or **Generate** creates a scene when needed.
 
-| Task | Studio behavior |
-| --- | --- |
-| Text to video | Original FL2VA generation with native audio |
-| Animate opening/closing images | Frames mode with independent input fit settings |
-| Direct from references | Named images, video and audio; roles, @mentions and connected native tags |
-| Guide with a storyboard | One sheet or an ordered group of separate storyboard images, with separate character/style references |
-| Set timed images | Temporal guides at selected frames, when native capability is present |
-| Guide structure or motion | Optional Fun-ControlNet 2.0 and installed pose/depth/outline/lighting extractors |
-| Continue or refine | Saved AV context, optional latent refinement and generated-audio enhancement under compatibility checks |
-| Create supporting images | Qwen Image 2.1 with ten references, per-image roles/instructions, task workflows and image LoRA |
-| Keep and reuse work | Projects, scenes, shots, Elements, saved settings, independent Reuse setups and portable ZIP exports |
-| Enlarge an approved take | CPU Lanczos export with copied audio, without another diffusion render |
+## Pika Flex Turbo
 
-Reference limits: **12 files total**, up to **9 images**, **3 videos totaling 15 seconds**, and **3 standalone audio files totaling 15 seconds**. Video soundtracks remain paired with their videos and do not consume standalone audio slots. Each video/audio reference is 2–15 seconds; neither budget needs to be filled. A storyboard does not automatically split into timed panels.
+Open **Model & workflow → Pika Flex Turbo** in Create Video. The selector shows installed adapters that match the input mode. Choose **8-step HD**, **4-step Fast**, **4-step Lite**, or **2-step Draft** in References. Studio applies the matching sampling settings automatically.
 
-## Selections build the actual workflow
+Pika Flex Turbo runs locally as a LoRA on a compatible H3 checkpoint. New video scenes start with the 8-step HD preset when its matching adapter and sampler are available. Sol-Attn and Refine each turn on when supported. [Pika setup and supported combinations](docs/PIKA_FLEX.md) · [Pika Labs model card](https://huggingface.co/Pika-Labs/Pika-H3-Flex-Turbo-LoRA).
 
-Studio compiles the current setup into a connected ComfyUI graph. Shared frontend rules apply required settings during supported transitions; backend checks compare declared settings with the connected execution path. Saved incompatible setups stay visible and block generation until resolved. Missing nodes/weights are reported rather than treated as ready.
+## Latest changes
 
-| Selection | Automatic behavior |
-| --- | --- |
-| Original | FL2VA for Text/Frames, Ref2VA for References |
-| Pika Flex Turbo | Matching installed 2-step Draft, 4-step/Lite or 8-step HD adapter, Original or supported Singularity v2 References/native path, required strength/sampler/shifts and compatible single pass |
-| Turbo | Text/Frames Turbo v4 or References LightX2V 8-step; matching mode/availability and required sampling contract |
-| LoRAs and Dials | Selected order/strengths reach the model chain and saved setup; refinement uses its declared strengths |
-| Control, Refine, audio and continuation | Capability checks, supported pass ordering and explicit rejection of conflicting combinations |
-| Canvas, seed, duration and guides | Selected values reach conditioning/sampling/output transforms; exact uint64 seeds are retained |
-
-Choose installed Pika variants in **Model configuration > Pika Flex Turbo**. Secondary dynamic physics (`wushu_spatial_physics`) and object consistency (`H3-Licon-VBVR`) LoRAs are stackable alongside Pika and Singularity v2. FaceRefine is not part of this release; unfinished controls are omitted and unsupported API requests are rejected. Creative LoRAs stay in their own section. Switching to Singularity prefers the installed v2 checkpoint while preserving compatible Pika References settings. Explicitly restored checkpoint choices remain unchanged.
-
-This is deterministic configuration coordination. It does not infer the training requirements of every unknown LoRA or search for an artistically optimal result. Required settings are automated; scene-specific strengths, prompts and quality/speed tradeoffs still need output review. See [selection rules and Matlow setup](docs/MATLOW_AND_SELECTIONS.md), [graph contract](docs/GRAPH_MAP.md), [Pika](docs/PIKA_FLEX.md) and [Turbo](docs/TURBO_V4.md).
-
-Qwen references now have independent roles and instructions, task workflows, a resolved prompt preview, negative prompt and reference-cache controls. Generated images can be edited or appended as references without leaving Qwen. [Image workspace behavior and limits](docs/QWEN_REFERENCE_WORKSPACE.md).
-
-## Models and acceleration
-
-| Choice | Scope |
-| --- | --- |
-| Original quality | Default H3 INT8 ConvRot; 20 steps, res_multistep/simple, CFG 1, native audio |
-| Singularity v1.3 / v2 INT8 | Explicit optional checkpoints; v2 has no new GPU evidence here; v1.3 historical evidence is limited to tested setups |
-| Hybrid conditioning / Hybrid loader | Two distinct experimental routes; completed GPU output quality remains unverified here |
-| Spectrum / MotionCache | Separate optional approximation methods, selected one at a time |
-| Qwen Image 2.1 | INT8 installed by default; BF16 optional, separate image workspace |
-| Comfy Kitchen INT8 attention | Server default on pinned ComfyUI 0.43.0; actual loaded backend is checked |
-| PyTorch attention | Explicit baseline via `--attention-backend pytorch` |
-
-Attention, model precision and render acceleration are separate. A historical matched RTX 5090 Ref2VA workload took **9m43s with CK INT8 versus 20m01s with PyTorch Flash** at 1024×576, 362 frames, 20 steps and identical inputs. This is one measurement on an earlier runtime; quantized attention can change the result. [Measured settings and boundaries](docs/LAUNCHER.md#attention-selection-and-supervised-workers).
-
-Native detail **1344×768** is the recommended upper starting canvas. Larger direct-generation choices are experimental and can change the shot even with the same seed. For an approved take, use **Upscale same take**; it preserves frames/audio but does not invent detail. [Resolution behavior](docs/RESOLUTION_AND_SAME_TAKE.md).
-
-See the [upstream audit and orchestration assessment](docs/UPSTREAM_AND_ORCHESTRATION.md) for current additions, practical motion tools and local-agent boundaries.
-
-## Optional Matlow tools
-
-The normal launcher prepares MAINodes, Dials and the publisher Dial library by default. It installs reviewed pinned sources and small Dial files; recognized installs remain managed during later updates. Advanced Linux installations can explicitly opt out with `--no-matlow`.
-
-- **ComfyUI-Dials:** motion/mood steering connected to Studio, project persistence and applicable model passes.
-- **ComfyUI-MAINodes:** installed as an independent optional backend pack. MotionLab and Contact Sheet are not integrated Studio controls. MotionLab adds a guided rerender and computation; it is not a general speed boost.
-
-The packs retain their external licenses and notices. [Versions, installation and supported scope](docs/MATLOW_AND_SELECTIONS.md).
-
-## Arrange your workspace
-
-Use **Customize layout** to hide/show sections, reorder stages, move sections between stages or reset your layout. Drag the grip beside a section title or reference; arrows and Alt + arrow keys provide alternatives. Video and image layouts are stored separately in this browser. Hiding a section keeps its settings active; changing mode still controls which features are available.
-
-For storyboards, choose **Storyboard sheet** for one image or **Storyboard sequence** for separate ordered images. Sequence images share a group, with per-image instructions and a shared sequence structure. They guide staging and action; they do not become timed keyframes. [Reference and storyboard guidance](docs/STORYBOARD_AND_SPATIAL_PLANS.md).
-
-## Projects, tabs and media
-
-**Save scene to** creates a new scene/shot in a selected project. **New scene** saves current work before clean defaults. Elements holds reusable assets; shot mention names remain separate from catalog names. Replace updates a shot or editable element bindings while historical takes retain their originals.
-
-Refreshing a tab restores its local inputs and settings. A fresh plain Studio page starts independently; explicit project/Reuse/job links open requested work. Server Save is distinct from local tab persistence, with revisions protecting concurrent edits. Reuse opens an independent setup under its original project's Reuse folder and never starts a render automatically.
-
-Generations/Favorites use the selected scope, offer direct downloads and search recorded prompts/settings. Activity tracks queue, preparation and exports. Lost events reconcile through server history. [Projects](docs/PROJECT_WORKSPACE.md) · [Reuse](docs/ORGANIZATION_AND_REUSE.md) · [Tab persistence](docs/TAB_PERSISTENCE.md).
-
-## Updates and verification
-
-The launcher follows official main by default, verifies provenance/ancestry, preserves local edits and waits for accepted work, preparation and exports before replacing runtime. Supported code-only updates are available through **Updates**; environment changes need the full launcher. Restart when idle after installing code. Never interrupt an active render. [Upgrade/rollback](docs/V2_UPGRADE.md) · [Safe uninstall](docs/UNINSTALL.md).
-
-Source tests, local API/browser checks and GPU rendering are reported separately. [Current verification](docs/RELEASE_2_17.md) covers Python/JavaScript regressions, connected graph matrices, real-API browser journeys with simulated inference, and release archive integrity. Windows/Linux CI and browser acceptance run on each update; check [Actions](https://github.com/underworldhistory1-ctrl/minimax-h3-interface/actions/workflows/verify.yml) for the exact commit.
-
-On 10 November 2026, the repository owner confirmed that rendering and their exercised workflows worked correctly. This is owner-reported runtime acceptance; the source audit does not attach new GPU logs or claim coverage of every possible combination. Earlier captured output evidence remains in the [historical GPU report](docs/PRODUCTION_READINESS_2026_10_15.md).
-
-Read-only server validation: `python deploy/verify_h3_server.py --url COMFY_URL`. Readiness is not a visual-quality certificate. Models need substantial disk and host RAM as well as VRAM. Completed sampler latents support tracked decode recovery, not mid-sampling resume. Optional AI prompt preparation requires a configured provider; otherwise Automatic formats locally.
+**[Studio 2.18.0](https://github.com/underworldhistory1-ctrl/minimax-h3-interface/releases/tag/v2.18.0)** adds the recommended Pika default, timed reference roles, Project Elements in Create Image, compatible Pika refinement and Extend workflows, and fixes for restoring older takes. [Changelog](CHANGELOG.md) · [Automated checks](https://github.com/underworldhistory1-ctrl/minimax-h3-interface/actions/workflows/verify.yml) · [Historical GPU evidence](docs/PRODUCTION_READINESS_2026_10_15.md).
 
 ## Documentation and community
 
-[Documentation index](docs/README.md) · [Shared GPU and optional image adapter](docs/OPERATIONS.md) · [Prompt formats](docs/PROMPT_INPUT.md) · [Compatibility](docs/COMPATIBILITY_MATRIX.md) · [Verified behavior](docs/VERIFIED_BEHAVIOR.md) · [Discussions](https://github.com/underworldhistory1-ctrl/minimax-h3-interface/discussions) · [Issues](https://github.com/underworldhistory1-ctrl/minimax-h3-interface/issues)
+[Documentation index](docs/README.md) · [Launcher and updates](docs/LAUNCHER.md) · [Installer provenance](docs/PROVENANCE_AND_INSTALLER.md) · [Report an issue](https://github.com/underworldhistory1-ctrl/minimax-h3-interface/issues/new) · [Share a workflow or ask a question](https://github.com/underworldhistory1-ctrl/minimax-h3-interface/discussions)
 
-Built on [MiniMax H3](https://huggingface.co/MiniMaxAI/MiniMax-H3) and [ComfyUI](https://github.com/Comfy-Org/ComfyUI). Developed independently by H3 Interface contributors, building on the MIT-licensed [CharlesMod H3 Studio foundation](https://github.com/CharlesMod/h3-studio). Original notices are preserved. Code: [MIT](LICENSE). Model weights, external packs and demo media have separate licenses; Qwen Image 2.1 uses the Qwen Research License.
+Built independently on [MiniMax H3](https://huggingface.co/MiniMaxAI/MiniMax-H3), [ComfyUI](https://github.com/Comfy-Org/ComfyUI) and the MIT-licensed [CharlesMod H3 Studio foundation](https://github.com/CharlesMod/h3-studio). Interface code uses the [MIT license](LICENSE). Models, external packs and demo media have their own terms.

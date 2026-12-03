@@ -165,6 +165,30 @@ function restorePikaSampling(){
   if(window.H3ConfigurationUI)H3ConfigurationUI.refresh();
 }
 function selectedPika(){return H3Configuration.pikaVariant((state.loras||[]).find(x=>x.enabled&&H3Configuration.pikaVariant(x.name))?.name);}
+function applyRecommendedVideoDefaults(){
+  if(!state.recommendedVideoDefaultsPending||!state.lorasLoaded||!state.labCapabilitiesLoaded||!state.nodesReady||!state.modelsReady||state.busy)return;
+  state.recommendedVideoDefaultsPending=false;
+  const caps=state.labCapabilities||{};
+  const samplers=caps.sampling_options?.samplers||[];
+  const family=state.mode==='refs'?'ref2va':'fl2va';
+  const match=state.loras.find(item=>{
+    const variant=H3Configuration.pikaVariant(item.name);
+    return variant?.family===family&&variant.variant==='hd';
+  });
+  const adapter=selectedModelReady()&&state.nodesReady.LoraLoaderModelOnly===true&&
+    samplers.includes('euler')&&caps.sampling_options?.schedulers?.includes('simple')?match:null;
+  state.sparseAttention=adapter&&caps.sparse_attention_ready===true?{...H3Configuration.SPARSE_DEFAULTS,enabled:true}:{};
+  $('enableRefine').checked=!!adapter&&caps.refine_ready===true&&samplers.includes('res_multistep');
+  const active=state.loras.find(item=>item.enabled&&H3Configuration.pikaVariant(item.name));
+  if(adapter&&!adapter.enabled)applyAdapterSelection(adapter,true);
+  else if(!adapter&&active)applyAdapterSelection(active,false);
+  else refreshSelectionAvailability();
+  saveDraft();
+}
+function stopRecommendedVideoDefaults(){
+  state.followRecommendedVideoDefaults=false;
+  state.recommendedVideoDefaultsPending=false;
+}
 function loraModeCompatible(name,mode){
   return H3Configuration.loraModeCompatible(name,mode);
 }
@@ -190,6 +214,7 @@ function updateCapabilities(){
 function preservedSoundtrack(){return state.preserveReferenceAudio?(state.preserveAudioSource||((state.refs||[]).filter(r=>r.kind==='video').length===1?state.refs.find(r=>r.kind==='video').alias:true)):null;}
 function selectionSpec(){return {mode:state.mode,model_profile:state.modelProfile||'original',checkpoint:state.checkpoint,render_method:method(),steps:Number($('steps').value),sampling:state.sampling,loras:state.loras,enable_refine:!!$('enableRefine')?.checked,control:state.control,continuation:state.continuation,audio_refinement:state.audioRefinement,sparse_attention:state.sparseAttention,preserve_reference_audio:preservedSoundtrack()};}
 function applySelection(action,before=null){
+  if(action==='continuation')stopRecommendedVideoDefaults();
   const previous={...selectionSpec(),loras:state.loras.map(l=>({...l}))};let next=H3Configuration.normalizeSelection(previous,action,state.labCapabilities||{});
   if(previous.loras.some(l=>l.enabled&&H3Configuration.pikaVariant(l.name))&&!next.loras.some(l=>l.enabled&&H3Configuration.pikaVariant(l.name))){next.sampling={...(state.pikaBefore?.sampling||H3Configuration.defaults)};if(!['turbo','turbo_ref'].includes(next.render_method))next.steps=state.pikaBefore?.steps>=8?state.pikaBefore.steps:20;delete state.pikaBefore;next=H3Configuration.normalizeSelection(next,action,state.labCapabilities||{});}
   state.modelProfile=next.model_profile;state.sampling=next.sampling;state.loras=next.loras.map(l=>Object.assign(state.loras.find(old=>old.name===l.name)||{},l));state.control=next.control||{enabled:false};state.audioRefinement=next.audio_refinement||{};state.sparseAttention=next.sparse_attention||{};
@@ -251,7 +276,7 @@ function updateMethodAvailability(){
 function renderMethodInfo(){
   const value=method(),steps=Number($("steps").value),pika=H3Configuration.pikaWorkflow(selectionSpec()),info=pika||methodInfo[value]||{title:'Unavailable method',detail:'Select a supported render method before generating.'};
   const nativeOption=[...$('renderMethod').options].find(option=>option.value==='native');
-  if(nativeOption)nativeOption.textContent=pika?pika.title:'Original quality · recommended';
+  if(nativeOption)nativeOption.textContent=pika?'Original quality · '+pika.title:'Original quality';
   $("steps").min=selectedPika()?String(selectedPika().steps):value==="turbo"?"4":"8";
   $("steps").max=selectedPika()?String(selectedPika().steps):["turbo","turbo_ref"].includes(value)?"8":"100";
   $("stepPresets").hidden=!!selectedPika()||["turbo","turbo_ref"].includes(value);
@@ -278,7 +303,13 @@ function selectMode(mode, internal=false) {
   if(!internal&&document.querySelector('.mode[data-mode="'+mode+'"]')?.disabled)return;
   state.prompts[state.mode]=$("prompt").value;
   state.mode = mode;
-  if(!internal)applySelection('mode');
+  if(!internal){
+    applySelection('mode');
+    if(state.followRecommendedVideoDefaults){
+      state.recommendedVideoDefaultsPending=true;
+      applyRecommendedVideoDefaults();
+    }
+  }
   const disabledLoras=internal?[]:state.loras.filter(item=>item.enabled&&!loraModeCompatible(item.name,mode));
   disabledLoras.forEach(item=>item.enabled=false);
   if(disabledLoras.some(item=>H3Configuration.pikaVariant(item.name)))restorePikaSampling();
@@ -534,6 +565,7 @@ async function loadLoras(){
     const managed=state.loras.find(item=>item.name===turboName);if(managed)managed.enabled=false;
     if(selectedPika()&&typeof $ === 'function')$("steps").value=String(selectedPika().steps);
     state.lorasLoaded=true;
+    if(typeof applyRecommendedVideoDefaults==='function')applyRecommendedVideoDefaults();
     if(typeof syncRestoredAdapterStatus==='function')syncRestoredAdapterStatus();
     updateMethodAvailability();
     renderLoras();renderEstimates();
@@ -2489,6 +2521,7 @@ addEventListener("pagehide",event=>{
 });
 let projectCtrl = null;
 async function initProjectController() {
+  stopRecommendedVideoDefaults();
   state.projectLoading=true;++state.hydrationEpoch;
   const apiBase=sessionStorage.getItem(baseKey)||"";
   let controller;controller=new H3ProjectController.ProjectController({apiBase,serverKey:apiBase||location.origin,onProjectChanged:p=>{if(controller===projectCtrl)updateProjectUI(p);}});
@@ -2638,4 +2671,10 @@ pollQueue();
 state.projectLoading=true;refreshLabControls();
 addEventListener('DOMContentLoaded',()=>initProjectController(),{once:true});
 
-for(const type of ["change","input"])document.addEventListener(type,event=>{if(!state.busy&&event.target.matches("input,select")&&event.target.id!=="prompt"&&!event.target.closest('.measured-timings'))renderEstimates();});
+for(const type of ["change","input","click"])document.addEventListener(type,event=>{
+  const target=event.target;
+  const renderEdit=type==="click"?target.closest('#resetSampling,#stepPresets button,#applyStyle,#applySwap'):
+    target.matches('input,select')&&target.closest('#modelConfiguration,#renderMethod,#steps,#loraList,#enableRefine,#controlPanel,#sourcePanel');
+  if(event.isTrusted&&renderEdit)stopRecommendedVideoDefaults();
+  if(type!=="click"&&!state.busy&&event.target.matches("input,select")&&event.target.id!=="prompt"&&!event.target.closest('.measured-timings'))renderEstimates();
+});

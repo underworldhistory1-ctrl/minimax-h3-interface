@@ -92,6 +92,9 @@ body[data-workspace-view=elements] .workspace-page,body[data-workspace-view=gene
 .h3-update-badge{display:inline-grid;place-items:center;min-width:18px;height:18px;padding:0 4px;border-radius:6px;background:var(--acid);color:#182000;font-size:11px;font-weight:800;box-shadow:0 0 12px rgba(214,255,32,.13)}
 .h3-update-badge[hidden],.h3-updates-dialog [hidden]{display:none!important}
 .h3-update-announcement{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.h3-release-notice{position:fixed;right:16px;bottom:16px;z-index:20;display:flex;align-items:center;flex-wrap:wrap;gap:8px;width:min(420px,calc(100% - 32px));padding:12px;border:1px solid #586748;border-radius:8px;background:#1f2819;color:#edf4e6;box-shadow:0 6px 24px #0008;font-size:13px}
+.h3-release-notice[hidden]{display:none}
+.h3-release-notice span{flex:1 1 100%}
 .h3-updates-dialog{box-sizing:border-box;width:min(540px,calc(100vw - 28px));max-height:calc(100dvh - 32px);overflow:auto;margin:auto;padding:24px;color:var(--text);background:linear-gradient(145deg,rgba(47,52,42,.9),rgba(18,21,19,.94));border:1px solid rgba(227,243,215,.2);border-radius:22px;backdrop-filter:blur(28px) saturate(125%);-webkit-backdrop-filter:blur(28px) saturate(125%);box-shadow:0 28px 100px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.1);font:inherit}
 .h3-updates-dialog::backdrop{background:rgba(4,8,6,.66);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px)}
 .h3-updates-heading{display:flex;align-items:center;gap:12px;margin-bottom:24px}

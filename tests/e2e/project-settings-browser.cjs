@@ -25,4 +25,5 @@ const {chromium}=require('playwright'),{spawn}=require('node:child_process'),pat
   await page.reload();await page.waitForFunction(()=>!state.projectLoading);assert.equal(await page.evaluate(()=>projectCatalogItems().some(a=>a.label==='Main villain')),false);
   await page.waitForFunction(()=>document.querySelector('#storageFree').textContent.includes('free'));await page.screenshot({path:path.resolve('../../outputs/h3-215-project-browser.png'),fullPage:true});assert.deepEqual(errors,[]);console.log('PASS: named uploads, filename isolation, visible Replace/Remove, persistent catalog removal, fresh project settings only, refresh draft, cross-project isolation, real storage badge. CPU/simulated inference.');
  }catch(e){console.error(e.stack,stderr);if(page)console.error(await page.evaluate(()=>({error:document.querySelector('#error')?.textContent,status:document.querySelector('#assetUploadStatus')?.textContent})).catch(()=>({})));process.exitCode=1;}finally{await browser?.close();server.kill();}
+ if(!process.exitCode)await require('./recommended-video-browser.cjs')();
 })();

@@ -9,7 +9,7 @@ Pinned core: ComfyUI 0.43.0. Native CK INT8 attention is the default; `--attenti
 | Singularity v1.3 / v2 INT8 | Independent community checkpoints. v1.3 has historical 209-frame Anime → Realism output/full-decode evidence; v2 has source/graph checks only, no new GPU render |
 | Hybrid conditioning | FL2VA with reference conditioning; experimental, GPU quality unverified here |
 | Hybrid loader | Optional pinned tensor-overlay loader; experimental, GPU quality unverified here |
-| Native | Default 20 steps, res_multistep/simple, CFG 1, denoise 1, shifts 12/3 |
+| Native baseline | Without a managed adapter, 20 steps, res_multistep/simple, CFG 1, denoise 1, shifts 12/3 |
 | Spectrum / MotionCache | Separate approximation methods, mutually exclusive and capability-gated |
 | Turbo v4 EMA | Original Text/Frames, 4–8 steps and dedicated sampler, no extra adapters/passes |
 | LightX2V 8-step | Original References Turbo route; historical 124-frame 864×480 video/audio output verified |
@@ -24,7 +24,7 @@ Pinned core: ComfyUI 0.43.0. Native CK INT8 attention is the default; `--attenti
 | References | Up to 12 files, 9 images, 3 videos totaling 15 seconds and 3 standalone audio files totaling 15 seconds; paired video audio is separate |
 | Storyboard | Image role guiding composition/order; no automatic panel splitting or exact timing |
 | First/last frames | Optional images with fit settings, not guaranteed pixel-identical frames |
-| Temporal guides | Separate images at selected times; requires native AddGuide |
+| Temporal guides | Images, audio or video at selected times. Requires native AddGuide and matching media capabilities |
 | Control image/video | Prepared maps or installed Pose/Depth/Canny/Gray extraction; a still provides constant guidance |
 | References + ControlNet | Requires native capability; historical Original Ref2VA + static Canny output decoded |
 | Masked region | Video plus matching static mask; no moving-object tracking |

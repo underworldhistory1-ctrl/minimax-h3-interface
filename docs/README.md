@@ -1,9 +1,7 @@
 # H3 Interface documentation
 
-Current release: **2.17.3**. [Current verification and scope](RELEASE_2_17.md). The main [README](../README.md) introduces the studio;
-[CHANGELOG](../CHANGELOG.md) records release history. “H3 Studio” is the workspace
-name used in controls and historical guides; “V2” describes the earlier migration,
-not a separate current product release.
+Current release **2.18.0**. The main [README](../README.md) introduces Studio. The
+[changelog](../CHANGELOG.md) lists recent changes. The launcher follows `main` by default.
 
 | Task | Guide |
 | --- | --- |
@@ -15,12 +13,13 @@ not a separate current product release.
 | Investigate slow sampling without changing attention | [Performance diagnosis](PERFORMANCE_DIAGNOSIS.md) |
 | Understand learned estimates and each measured setup | [Measured timings](MEASURED_TIMINGS.md) |
 | Understand model and method names | [Compatibility matrix](COMPATIBILITY_MATRIX.md) |
+| Select a local Pika accelerator | [Pika Flex Turbo](PIKA_FLEX.md) |
 | Direct Qwen references, edit tasks and optional Turbo | [Qwen reference workspace](QWEN_REFERENCE_WORKSPACE.md) |
 | Learn the video/image workflow | [Studio workflow](UX_FLOW.md) · [Graph contract](GRAPH_MAP.md) |
 | Save projects, assets and takes | [Projects](PROJECT_WORKSPACE.md) · [Organization and Reuse](ORGANIZATION_AND_REUSE.md) |
 | Recover after a worker restart | [Render recovery](RENDER_RECOVERY.md) · [Tracked decode recovery](DECODE_RECOVERY.md) |
 | Upgrade an older V2 install or roll back | [Upgrade guide](V2_UPGRADE.md) |
-| Check what was actually verified | [Current source audit](RELEASE_2_17.md) · [Historical GPU audit](PRODUCTION_READINESS_2026_10_15.md) · [Evidence history](VERIFIED_BEHAVIOR.md) |
+| Check what was verified | [CI by commit](https://github.com/underworldhistory1-ctrl/minimax-h3-interface/actions/workflows/verify.yml) · [2.17 release audit](RELEASE_2_17.md) · [Historical GPU audit](PRODUCTION_READINESS_2026_10_15.md) |
 | Shared GPU and optional image adapter | [Operations](OPERATIONS.md) |
 | Provider-specific deployment | [OpenBayes](OPENBAYES.md) · [Legacy Salad image](../deploy/SALAD_DEPLOYMENT.md) |
 | Review the published example | [Superman reference walkthrough](demo/superman/README.md) |
