@@ -152,6 +152,7 @@
       if (!blocked() && last?.state !== 'available') render({state: 'checking', current: last?.current});
       try {
         const data = await request('status');
+        if (data.state === 'completed') announceRecommendation();
         // Status does not persist check results. Resolve the fresh check before
         // rendering so opening the dialog cannot erase an available-update badge.
         render(['idle', 'current', 'completed', 'available'].includes(data.state) ? await request('check') : data);

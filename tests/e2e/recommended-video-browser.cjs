@@ -14,7 +14,7 @@ const expected = (adapter, refine, sparse) => ({
   method: 'native', profile: 'original', sampler: adapter ? 'euler' : 'res_multistep',
 });
 
-async function openStudio(browser, {adapters=[fl,ref], refine=true, sparse=true, updateState='current'}={}) {
+async function openStudio(browser, {adapters=[fl,ref], refine=true, sparse=true, updateState='current', updateStatus='idle'}={}) {
   const page = await browser.newPage();
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));
@@ -35,8 +35,10 @@ async function openStudio(browser, {adapters=[fl,ref], refine=true, sparse=true,
     };
     await route.fulfill({response,json});
   });
-  await page.route('**/h3_studio/updates/status', route => route.fulfill({json:{state:'idle'}}));
-  await page.route('**/h3_studio/updates/check', route => route.fulfill({json:{state:updateState, current:revision, target:'b'.repeat(40)}}));
+  await page.route('**/h3_studio/updates/status', route => route.fulfill({json:{state:updateStatus}}));
+  await page.route('**/h3_studio/updates/check', route => updateState==='offline'
+    ? route.fulfill({status:503,json:{error:'GitHub unavailable'}})
+    : route.fulfill({json:{state:updateState, current:revision, target:'b'.repeat(40)}}));
   await page.goto(studio);
   await waitForReady(page);
   return {page,errors};
@@ -111,8 +113,15 @@ async function run() {
     const reduced = await openStudio(browser,{refine:false,sparse:false,updateState:'available'});
     assert.deepEqual(await currentSelection(reduced.page), expected(fl,false,false));
     await reduced.page.locator('[data-update-badge]').waitFor({state:'visible'});
-    const missing = await openStudio(browser,{adapters:[ref]});
+    const missing = await openStudio(browser,{adapters:[ref],updateStatus:'completed',updateState:'offline'});
     assert.deepEqual(await currentSelection(missing.page), expected('',false,false));
+    await missing.page.locator('.h3-release-notice').waitFor({state:'visible'});
+    await missing.page.locator('[data-mode=refs]').click();
+    assert.deepEqual(await currentSelection(missing.page), expected(ref,true,true));
+    await missing.page.locator('[data-mode=text]').click();
+    assert.deepEqual(await currentSelection(missing.page), expected('',false,false));
+    await missing.page.locator('[data-mode=refs]').click();
+    assert.deepEqual(await currentSelection(missing.page), expected(ref,true,true));
     for (const opened of [full,reduced,missing]) assert.deepEqual(opened.errors,[]);
     assert.deepEqual(await (await fetch(base+'/__captured')).json(),[]);
     console.log('PASS: recommended graph, capability fallback, mode change, saved settings, new scene, and update notices. No GPU work.');

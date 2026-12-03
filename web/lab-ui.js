@@ -286,7 +286,7 @@ async function hydrateWorkspaceDraft(project,{freshTab=false,reuse=false}={}){
 }
 async function hydrateProjectDraft(draft,{preserveFailedLocal=false,recommendedDefaults=false}={}){
   if(!draft)return;
-  state.recommendedVideoDefaultsPending=false;
+  if(typeof stopRecommendedVideoDefaults==='function')stopRecommendedVideoDefaults();
   if(!preserveFailedLocal)state.tabDraftRestoreError=null;
   state.tabRestoredView=draft.tab_view||null;
   if(typeof $==='function'&&$('sceneName'))$('sceneName').value=draft.scene_name||'';
@@ -360,6 +360,7 @@ async function hydrateProjectDraft(draft,{preserveFailedLocal=false,recommendedD
   if(state.restoreMissing.length)info("Project has unavailable inputs: "+state.restoreMissing.join(", ")+". Reattach them and Save before rendering.",true);
   for(const id of draft.tab_details||[])if($(id)?.tagName==='DETAILS')$(id).open=true;
   if(epoch===state.hydrationEpoch&&controller===projectCtrl&&recommendedDefaults){
+    state.followRecommendedVideoDefaults=true;
     state.recommendedVideoDefaultsPending=true;
     if(typeof applyRecommendedVideoDefaults==='function')applyRecommendedVideoDefaults();
     renderLoras();renderEstimates();
