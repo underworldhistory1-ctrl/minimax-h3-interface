@@ -32,8 +32,8 @@
   const badge = button.querySelector('[data-update-badge]'), errorBox = find('[data-error]');
   const notice = document.createElement('span'); notice.className = 'h3-update-announcement';
   notice.setAttribute('role', 'status'); notice.setAttribute('aria-live', 'polite'); tools.append(notice);
-  const setupMessage = 'New video scenes start with Original H3 and Pika Flex Turbo 8-step HD when the matching adapter is installed. Sol-Attn Sparse Attention and Refine turn on when supported. For the quality-first setup, turn Pika Flex Turbo and Sol-Attn off and keep Refine enabled. Saved scenes and Reuse keep their settings.';
-  const setupLink = 'https://github.com/underworldhistory1-ctrl/minimax-h3-interface/blob/main/docs/PIKA_FLEX.md#tested-8-step-hd-setup';
+  const setupMessage = 'For the recommended quality and render-time balance, choose Near 720p (1280 × 704) under Output & sampling. Use Original H3 and Original quality with Pika Flex Turbo 8-step HD and Enable Refine. New scenes still choose the matching Pika adapter when available. Sol-Attn and Refine turn on when supported. Saved scenes and Reuse keep their settings.';
+  const setupLink = 'https://github.com/underworldhistory1-ctrl/minimax-h3-interface/blob/main/docs/PIKA_FLEX.md#near-720p-with-pika-and-refine';
   const setupNote = document.createElement('p');
   setupNote.className = 'h3-update-copy';
   setupNote.append(setupMessage + ' ');
@@ -57,12 +57,12 @@
   function announceRecommendation() {
     if (releaseAnnounced) return;
     releaseAnnounced = true;
-    const key = 'h3studio.notice.recommended-video.2.18.0';
+    const key = 'h3studio.notice.recommended-video.2.18.1';
     try {
       if (localStorage.getItem(key)) return;
       localStorage.setItem(key, 'seen');
     } catch {}
-    releaseText.textContent = 'Studio 2.18 introduces the recommended Pika Flex Turbo 8-step HD setup for new video scenes.';
+    releaseText.textContent = 'Studio 2.18.1 recommends Near 720p with Original quality, Pika Flex Turbo 8-step HD and Refine.';
     releaseNotice.hidden = false;
   }
   let target = null, pending = false, last = null, timer = null, detection = null, lastCheck = 0;

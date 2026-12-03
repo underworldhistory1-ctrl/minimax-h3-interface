@@ -22,6 +22,8 @@ Open `/extensions/h3_studio/index.html`. The server root redirects to Studio; `/
 
 Original uses FL2VA for Text/Frames and Ref2VA for References. New scenes use the matching Pika 8-step HD adapter where available, with Sol-Attn and Refine selected on supported runtimes. Open **Model configuration → Pika Flex Turbo** to change the adapter. See the [recommended setups](docs/PIKA_FLEX.md#tested-8-step-hd-setup) and [compatibility](docs/COMPATIBILITY_MATRIX.md).
 
+For the recommended quality and render-time balance, choose **Near 720p** in **Output & sampling** and use **Original quality + Pika Flex Turbo 8-step HD + Refine**. [Near 720p setup](docs/PIKA_FLEX.md#near-720p-with-pika-and-refine).
+
 The launcher prepares the pinned Matlow packs by default. Dials are connected to Studio. MAINodes provides separate MotionLab and Contact Sheet tools.
 
 ## Update and verify

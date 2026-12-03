@@ -20,7 +20,7 @@ Current Studio interface with example inputs. [See the Pika controls](site/works
 
 In the maintainers’ tested shots, enabling Refine cleared the visible shimmer and sharpened soft details. Refine adds another sampling pass, so review each take for changes in motion and appearance. [Full setup and compatibility](docs/PIKA_FLEX.md#tested-8-step-hd-setup).
 
-For the maintainers’ quality-first option at a practical render speed, use **Original H3 → Original quality → Enable Refine**, with **Pika Flex Turbo** and **Sol-Attn** off. Start with the native 20-step baseline. [Native + Refine settings](docs/PIKA_FLEX.md#quality-first-native--refine).
+For the maintainers’ recommended quality and render-time balance, start at **Near 720p (1280×704)** and use **Original H3**, **Original quality**, **Pika Flex Turbo 8-step HD**, and **Enable Refine**. [Near 720p setup](docs/PIKA_FLEX.md#near-720p-with-pika-and-refine).
 
 ## Watch results
 
@@ -75,7 +75,7 @@ Pika Flex Turbo runs locally as a LoRA on a compatible H3 checkpoint. New video 
 
 ## Latest changes
 
-**[Studio 2.18.0](https://github.com/underworldhistory1-ctrl/minimax-h3-interface/releases/tag/v2.18.0)** adds the recommended Pika default, timed reference roles, Project Elements in Create Image, compatible Pika refinement and Extend workflows, and fixes for restoring older takes. [Changelog](CHANGELOG.md) · [Automated checks](https://github.com/underworldhistory1-ctrl/minimax-h3-interface/actions/workflows/verify.yml) · [Historical GPU evidence](docs/PRODUCTION_READINESS_2026_10_15.md).
+**[Studio 2.18.1](https://github.com/underworldhistory1-ctrl/minimax-h3-interface/releases/tag/v2.18.1)** clarifies the Near 720p recommendation throughout Studio and the launcher. The 2.18 series adds the recommended Pika default, timed reference roles, Project Elements in Create Image, compatible Pika refinement and Extend workflows, and fixes for restoring older takes. [Changelog](CHANGELOG.md) · [Automated checks](https://github.com/underworldhistory1-ctrl/minimax-h3-interface/actions/workflows/verify.yml) · [Historical GPU evidence](docs/PRODUCTION_READINESS_2026_10_15.md).
 
 ## Documentation and community
 

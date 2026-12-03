@@ -1,9 +1,13 @@
 # Changelog
 
+## 2.18.1 — Near 720p with Pika and Refine (2026-12-03)
+
+- Clarify the maintainers’ quality and render-time recommendation in Studio Updates, the launcher and the setup guides. Choose Near 720p for the source canvas, Original H3 and Original quality for the render path, Pika Flex Turbo 8-step HD for the first pass, and Enable Refine.
+
 ## 2.18.0 — Recommended Pika setup and production examples (2026-12-03)
 
 - Start new video scenes with Original H3 and the matching Pika Flex Turbo 8-step HD adapter. Enable Sol-Attn and Refine when the runtime supports them. Preserve saved setups, inherited project controls and Reuse.
-- Show the setup in the launcher and Studio Updates, alongside Native + Refine as the quality-first recommendation. Use the native baseline when the matching Pika adapter or sampler is unavailable.
+- Show the starter setup in the launcher and Studio Updates. Use the native baseline when the matching Pika adapter or sampler is unavailable.
 - Set timestamps on image, audio and video reference cards with native guide capabilities. Audio cards also offer an appearance timestamp.
 - Use existing Project Elements in the Qwen Image 2.1 workspace with image-specific names, roles and instructions.
 - Use Pika Flex Turbo with supported latent refinement or Extend workflows. Extend fits the canvas to the source and clears incompatible refinement, control and soundtrack reuse.

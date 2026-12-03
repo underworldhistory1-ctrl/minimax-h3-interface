@@ -969,7 +969,7 @@ def _main():
         runner = Runner(directory)
         runner.emit("H3 Studio recommended video setup: Original H3 / Original quality, Pika Flex Turbo 8-step HD, Sol-Attn Sparse Attention and Enable Refine.")
         runner.emit("New scenes use the supported parts of this setup when the matching Pika adapter is available. Review each take after refinement.")
-        runner.emit("Quality-first option: Original H3 / Original quality with Enable Refine. Turn off Pika Flex Turbo and Sol-Attn Sparse Attention.")
+        runner.emit("Recommended quality and render-time balance: Near 720p (1280x704), Original H3 / Original quality, Pika Flex Turbo 8-step HD and Enable Refine.")
         def save(_state=None):
             state["updated_at"] = dt.datetime.now(dt.timezone.utc).isoformat()
             atomic_json(directory / "state.json", state)

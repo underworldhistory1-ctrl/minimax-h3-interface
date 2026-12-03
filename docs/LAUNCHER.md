@@ -2,7 +2,7 @@
 
 Use a separate source checkout. The normal `install.sh` and `install.ps1` now
 enter the same resumable launcher. No extra launcher dependencies are needed.
-During setup, the launcher prints the [default Pika and quality-first Native + Refine recommendations](PIKA_FLEX.md#tested-8-step-hd-setup).
+During setup, the launcher prints the starter Pika settings and the [recommended Near 720p setup with Pika and Refine](PIKA_FLEX.md#near-720p-with-pika-and-refine).
 
 ```bash
 bash launcher.sh
