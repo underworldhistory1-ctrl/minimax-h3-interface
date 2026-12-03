@@ -14,7 +14,7 @@ const expected = (adapter, refine, sparse) => ({
   method: 'native', profile: 'original', sampler: adapter ? 'euler' : 'res_multistep',
 });
 
-async function openStudio(browser, {adapters=[fl,ref], refine=true, sparse=true, updateState='current', updateStatus='idle', firstInventoryFails=false}={}) {
+async function openStudio(browser, {adapters=[fl,ref], refine=true, sparse=true, updateState='current', updateStatus='idle', firstInventoryFails=false, firstCapabilitiesFail=false}={}) {
   const page = await browser.newPage();
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));
@@ -30,7 +30,10 @@ async function openStudio(browser, {adapters=[fl,ref], refine=true, sparse=true,
     json.nodes.LoraLoaderModelOnly = true;
     await route.fulfill({response,json});
   });
+  let capabilityRequests=0;
   await page.route('**/h3_studio/lab/capabilities', async route => {
+    capabilityRequests++;
+    if(firstCapabilitiesFail&&capabilityRequests===1)return route.fulfill({status:503});
     const response = await route.fetch();
     const json = {
       ...await response.json(),
@@ -46,6 +49,7 @@ async function openStudio(browser, {adapters=[fl,ref], refine=true, sparse=true,
     : route.fulfill({json:{state:updateState, current:revision, target:'b'.repeat(40)}}));
   await page.goto(studio);
   if(firstInventoryFails)await page.waitForFunction(() => !state.projectLoading && state.recommendedVideoDefaultsPending && $('loraList').textContent.includes('unavailable'));
+  else if(firstCapabilitiesFail)await page.waitForFunction(() => !state.projectLoading && state.recommendedVideoDefaultsPending && state.lorasLoaded && !state.labCapabilitiesLoaded);
   else await waitForReady(page);
   return {page,errors};
 }
@@ -135,7 +139,12 @@ async function run() {
     await delayed.page.reload();
     await waitForReady(delayed.page);
     assert.deepEqual(await currentSelection(delayed.page), expected(fl,true,true));
-    for (const opened of [full,reduced,missing,delayed]) assert.deepEqual(opened.errors,[]);
+    const capabilityRetry = await openStudio(browser,{firstCapabilitiesFail:true});
+    await capabilityRetry.page.evaluate(() => H3VideoTabState.prepareReload());
+    await capabilityRetry.page.reload();
+    await waitForReady(capabilityRetry.page);
+    assert.deepEqual(await currentSelection(capabilityRetry.page), expected(fl,true,true));
+    for (const opened of [full,reduced,missing,delayed,capabilityRetry]) assert.deepEqual(opened.errors,[]);
     assert.deepEqual(await (await fetch(base+'/__captured')).json(),[]);
     console.log('PASS: recommended graph, capability fallback, mode change, saved settings, new scene, and update notices. No GPU work.');
   } catch(error) {

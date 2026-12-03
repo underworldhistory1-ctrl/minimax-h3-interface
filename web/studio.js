@@ -166,7 +166,7 @@ function restorePikaSampling(){
 }
 function selectedPika(){return H3Configuration.pikaVariant((state.loras||[]).find(x=>x.enabled&&H3Configuration.pikaVariant(x.name))?.name);}
 function applyRecommendedVideoDefaults(){
-  if(!state.recommendedVideoDefaultsPending||!state.lorasLoaded||!state.nodesReady||!state.modelsReady||state.busy)return;
+  if(!state.recommendedVideoDefaultsPending||!state.lorasLoaded||!state.labCapabilitiesLoaded||!state.nodesReady||!state.modelsReady||state.busy)return;
   state.recommendedVideoDefaultsPending=false;
   const caps=state.labCapabilities||{};
   const samplers=caps.sampling_options?.samplers||[];

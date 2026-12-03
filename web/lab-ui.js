@@ -53,8 +53,13 @@ function mergeProjectAssetDescriptors(assets,items){
   return [...merged.values()];
 }
 async function refreshLabCapabilities(){
-  try{state.labCapabilities=await (await fetch(api("/h3_studio/lab/capabilities"))).json();}
-  catch{state.labCapabilities={add_guide:false,continuation_ready:false,missing_reasons:["Lab readiness unavailable"]};}
+  state.labCapabilitiesLoaded=false;
+  try{
+    const response=await fetch(api("/h3_studio/lab/capabilities"));
+    if(!response.ok)throw Error("Lab readiness unavailable");
+    state.labCapabilities=await response.json();
+    state.labCapabilitiesLoaded=true;
+  }catch{state.labCapabilities={add_guide:false,continuation_ready:false,missing_reasons:["Lab readiness unavailable"]};}
   try{const response=await fetch(api("/object_info/MiniMaxH3AddGuide"));if(response.ok){const schemas=await response.json();const input=schemas.MiniMaxH3AddGuide?.input||{};const fields={...input.required,...input.optional};state.labCapabilities.guide_audio=!!fields.audio;state.labCapabilities.guide_video=!!fields.image&&!!state.nodesReady?.LoadVideo&&!!state.nodesReady?.GetVideoComponents;}}
   catch{}
   refreshLabControls();
